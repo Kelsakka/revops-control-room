@@ -244,6 +244,13 @@
   .gap-item b{ color: var(--text-primary); }
   .gap-item .gdot{ width:6px; height:6px; border-radius:50%; background: var(--text-muted); margin-top:7px; flex:none; }
 
+  .mrow{ margin-top:14px; }
+  .mrow-h{ font-size:0.74rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--text-secondary); margin:0 0 6px; }
+  .mrow .tile{ height:100%; }
+  .mtag{ display:inline-block; font-size:0.6rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; background:var(--text-muted); color:#fff; border-radius:4px; padding:1px 6px; margin-right:6px; }
+  .stack{ display:grid; grid-template-rows:1fr 1fr; gap:10px; min-width:0; }
+  .nov{ background: var(--accent-soft) !important; border-color: var(--accent) !important; }
+  .novtag{ display:inline-block; font-size:0.6rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; background:var(--accent); color:#fff; border-radius:4px; padding:1px 6px; margin-right:6px; }
   footer{ margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.74rem; color: var(--text-muted); }
 
   @media (max-width: 860px){
@@ -270,17 +277,16 @@
         <h1>RevOps Control Room</h1>
         <span class="sub">Musaad Academy · Karim's daily window</span>
       </div>
-      <div class="updated" id="sync-status">Refreshed from the dashboard <b>Oct 18, 2026, ~12:30 PM Riyadh</b> (dashboard sources synced 06:03–06:15 Riyadh). The 8 AM runs on Oct 11–18 couldn't reach the dashboard; this manual run replaces them. September figures are final; October is month-to-date (Oct 1–18, today partial). Weekly comparison: Oct 11–17 vs. Oct 4–10.<br>Auto-refreshes daily 8:00 AM Riyadh · falls back to last-known numbers if the refresh can't reach the dashboard</div>
+      <div class="updated" id="sync-status">Last successful dashboard refresh <b>Dec 12, 2026 · ~1:50 PM Riyadh</b> from Maher's dashboard (today's automated run, which started late; data from today's 07:33–07:38 Riyadh sync). Dec 11 is now a full day and is in December's totals; Dec 12 is partial and left out of totals and forecasts (Retention's month-to-date churn and cohort tiles count Dec 1–12 to date, as the dashboard shows them) · auto-refreshes daily 8:00 AM<br><span style="color:var(--good)">Every sync ran OK this morning. Meta Ads is 4 OK / 4 failed over the last 7 days (it failed Dec 3–9 and has since backfilled), so spend, CAC and ROAS below are complete.</span> <span style="color:var(--text-muted)">GHL table still as of Dec 4 (the GHL connector needs reconnecting; not re-tried on this run).</span></div>
     </div>
     <nav class="nav">
       <a href="#kr">KRs</a>
+      <a href="#forecast">Forecast</a>
       <a href="#numbers">Monthly numbers</a>
       <a href="#marketing">Marketing</a>
       <a href="#sales">Sales (Maged)</a>
       <a href="#engagement">Engagement &amp; retention</a>
-      <a href="#team">Team &amp; open tasks</a>
       <a href="#insights">Insights</a>
-      <a href="#directives">Today's directives</a>
       <a href="#gaps">Open decisions</a>
     </nav>
   </div>
@@ -293,32 +299,337 @@
       <div><span class="eyebrow">The numbers that matter</span><h2>Key Results</h2></div>
     </div>
     <div class="kr-strip">
-      <div class="kr-card">
-        <div class="kr-label">Revenue — Cash Collected (October to date)</div>
-        <div class="kr-value">179,212 <span style="font-size:1rem;font-weight:500;color:var(--text-muted)">SAR</span></div>
-        <div class="kr-target" style="color:var(--warning)">Oct 1–17 (full days) · ▼ 9.2% vs Sep 1–17 · 55% of September's total with 55% of the month gone</div>
-        <div class="kr-bar"><span style="width:55%;background:var(--accent)"></span></div>
-        <div class="kr-target" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);color:var(--text-secondary);"><b>October forecast: ≈ 298,000 SAR</b> (▼ 9% vs September's 328,327). Method: October so far × September's full-month ÷ first-17-days ratio (1.66), since September collected less per day in its second half.</div>
+      <div class="kr-card" style="grid-column:1/-1;">
+        <div class="kr-label"><span class="mtag">Nov final</span>New orders — goal was 300</div>
+        <div class="kr-value">180 <span style="font-size:1rem;font-weight:500;color:var(--text-muted)">of 300 · 60% · ▼ 3.7% vs Oct 1–30 (193 for all of October)</span></div>
+        <div class="kr-target" style="color:var(--critical)">Missed by 120. The month ran 6.0 a day, but the last week ran 9.9 a day (69 orders Nov 25–Dec 1), and Nov 29–30 added 24 · forecasts on Nov 29 had said ~167–171</div>
+        <div class="kr-bar"><span style="width:60%;background:var(--critical)"></span></div>
       </div>
-      <div class="kr-card">
-        <div class="kr-label">Revenue — Cash Collected (September, final)</div>
-        <div class="kr-value">328,327 <span style="font-size:1rem;font-weight:500;color:var(--text-muted)">SAR</span></div>
-        <div class="kr-target" style="color:var(--warning)">▲ 3.2% vs Aug 1–30 · but new sales finished ▼ 41.1%</div>
-        <div class="kr-bar"><span style="width:95%;background:var(--accent)"></span></div>
+      <div class="kr-card nov" style="grid-column:1/-1;">
+        <div class="kr-label"><span class="novtag">Dec so far</span>New orders — no December goal recorded on this page yet</div>
+        <div class="kr-value">98 <span style="font-size:1rem;font-weight:500;color:var(--text-muted)">on Dec 1–11 (full days: 12, 15, 14, 10, 7, 3, 11, 6, 6, 8 and 6) · ▲ 104% vs Nov 1–11 (48, the dashboard's same-days comparison)</span></div>
+        <div class="kr-target">At the run rate (8.9 a day over Dec 1–11) December lands near ~276, at the last 7 days' pace (6.7 a day, Dec 5–11) near ~232, and at November's average (6.0 a day) near ~218. The straight-line trend says ~112, but it extends the slide from 15 (Dec 2) to 6–8 (Dec 8–11), so it isn't credible · see the Forecast section</div>
+        <div class="kr-bar"><span style="width:33%;background:var(--accent)"></span></div>
       </div>
-      <div class="kr-card">
-        <div class="kr-label">Clients — Active subscribers</div>
-        <div class="kr-value">728 <span style="font-size:1rem;font-weight:500;color:var(--text-muted)">paying now · 865 incl. 137 in retry</span></div>
-        <div class="kr-target" style="color:var(--critical)">As of Oct 17 · ▼ 10.9% vs same days last month · <b>Sep 30: 797 paying · 910 incl. retry</b> · Oct 1–17: +116 joined / −146 left · last week +50 / −46, the first week with more joining than leaving</div>
-        <div class="kr-bar"><span style="width:84%;background:var(--accent)"></span></div>
-        <div class="kr-target" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);color:var(--text-secondary);"><b>October 31 forecast: ≈ 670–690 paying · 830–865 incl. retry</b> (vs. 797 / 910 at September's end). Low end: October's pace so far (−4 paying a day); high end: last week's pace, when joining and leaving roughly balanced.</div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">Revenue — cash collected</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Oct final</span>Cash collected</div>
+          <div class="t-value">287,019 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-delta down bad">▼ 12.6% vs September (328,327)</div>
+          <div class="t-foot">786 payments · 4,015 SAR refunded (11)</div>
+        </div>
+        <div class="tile flag">
+          <div class="t-label"><span class="mtag">Nov final</span>Cash collected</div>
+          <div class="t-value">282,300 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-delta up good">▲ 0.7% vs Oct 1–30</div>
+          <div class="t-foot">774 payments · 2,920 SAR refunded (8) · ▼ 1.6% vs October's full 287,019 · beat the Nov 29 forecast (~266k–273k) because Nov 29 and Nov 30 collected 13,870 each</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Dec so far</span>Cash collected (Dec 1–11)</div>
+          <div class="t-value">116,230 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-delta up good">▲ 4.8% vs Nov 1–11 (the dashboard's same-days comparison)</div>
+          <div class="t-foot">319 payments · 730 SAR refunded (2) · Dec 11 collected 5,840 (16 payments), the lowest full day so far<br><b style="color:var(--accent-ink)">Outlook for December: ~291k–304k SAR</b> (MRR cross-check / November's daily average; the run rate says ~328k, the trend ~209k)</div>
+        </div>
       </div>
-      <div class="kr-card">
-        <div class="kr-label">Churn — rolling last 30 days (Overview)</div>
-        <div class="kr-value">28.5% <span style="font-size:1rem;font-weight:500;color:var(--text-muted)">▲ 5.9 pts vs. 30 days to Sep 17</span></div>
-        <div class="kr-target" style="color:var(--critical)">Up from 28.3% on Oct 10 and 23.9% on Sep 27 · 13.0% payment failed + 15.5% chose to leave. <b>September (month, "Proper SaaS"): 25.4%</b> = 16.6% chose to leave + 8.8% payment failed. October so far on that monthly basis: 16.8% (Oct 1–18, ▲ 3.5 pts vs Sep 1–18), more than half of it failed payments (8.5%). Target: churn down 7%.</div>
-        <div class="kr-bar"><span style="width:80%;background:var(--warning)"></span></div>
-        <div class="kr-target" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);color:var(--text-secondary);"><b>October forecast (monthly, "Proper SaaS"): ≈ 29–30%</b>, vs. 25.4% in September. Low end: the rest of October at its own pace so far; high end: at September's late-month pace. For reference, the dashboard's own trend line projects 22.4% for November.</div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">Clients — active subscribers (paying now)</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Oct 31</span>Active subscribers</div>
+          <div class="t-value">716</div>
+          <div class="t-delta down bad">▼ 10.2% vs Sep 30 (797)</div>
+          <div class="t-foot">825 incl. 109 in retry · October: +193 joined / −261 left</div>
+        </div>
+        <div class="tile flag">
+          <div class="t-label"><span class="mtag">Nov 30</span>Active subscribers</div>
+          <div class="t-value">697</div>
+          <div class="t-delta down bad">▼ 2.9% vs same days last month</div>
+          <div class="t-foot">777 incl. 80 in retry · November: +180 joined / −199 left · ▼ 19 vs Oct 31 · the Nov 29 forecast was ~683</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Dec 11</span>Active subscribers</div>
+          <div class="t-value">730</div>
+          <div class="t-delta up good">▲ 33 vs Nov 30 · ▲ 6.1% vs same days last month</div>
+          <div class="t-foot">807 incl. retry · Dec 1–11: +98 joined / −70 left · 736 (812 incl. retry) on Dec 10</div>
+        </div>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">Churn — by month (Retention's "Proper SaaS" method)</div>
+      <div class="three-col">
+        <div class="tile flag">
+          <div class="t-label"><span class="mtag">Oct final</span>Churn rate</div>
+          <div class="t-value">29.7%</div>
+          <div class="t-foot">16.3% payment failed + 13.3% chose to leave (Retention's monthly chart, read Dec 2; shown only on the chart, not re-read as a number since)</div>
+        </div>
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Nov final</span>Churn rate</div>
+          <div class="t-value">24.5%</div>
+          <div class="t-delta down good">▼ 5.2 pts vs October</div>
+          <div class="t-foot">14.0% payment failed + 10.5% chose to leave (monthly chart, read Dec 2) · Overview's rolling 30 days now reads 24.2% (Nov 12–Dec 11, full days: 188 of 776 left, 13.8% + 10.4%; ▼ 2.6 pts vs the 30 days to Nov 11)</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Dec so far</span>Churn (month to date)</div>
+          <div class="t-value">8.9%</div>
+          <div class="t-delta down good">▼ 1.8 pts vs Nov 1–12</div>
+          <div class="t-foot">Dec 1–12 to date (data through the Dec 12 sync): 70 of 786 left (40 payment failed, +58 still retrying; 30 chose to cancel)<br><b style="color:var(--accent-ink)">Target: down 7%. November's 24.5% is already 17.5% below October's 29.7%.</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">New orders</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Oct final</span>New sales</div>
+          <div class="t-value">193</div>
+          <div class="t-delta down bad">▼ 18.9% vs September (238)</div>
+          <div class="t-foot">84% paid / 16% organic</div>
+        </div>
+        <div class="tile flag">
+          <div class="t-label"><span class="mtag">Nov final</span>New sales</div>
+          <div class="t-value">180</div>
+          <div class="t-delta down bad">▼ 3.7% vs Oct 1–30</div>
+          <div class="t-foot">84% paid / 16% organic (about 151 / 29) · 60% of the 300 goal</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Dec so far</span>New sales (Dec 1–11)</div>
+          <div class="t-value">98</div>
+          <div class="t-delta up good">▲ 104% vs Nov 1–11 (48, dashboard same-days)</div>
+          <div class="t-foot">80 paid / 18 organic on Dec 1–11 (82% / 18%) · Dec 11: 6 (5 paid, 1 organic)<br><b style="color:var(--accent-ink)">~218–276 for December depending on which pace holds</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="forecast">
+    <div class="section-head">
+      <div><span class="eyebrow">December, if nothing changes</span><h2>Forecast at the current run rate</h2></div>
+      <div class="section-note">December has eleven full days (Dec 1–11). The run rate is their average; the last 7 days' pace (Dec 5–11) is shown beside it. The trend fits a straight line through them; for orders and cash it mostly extends the slide since Dec 2, so treat it as a floor rather than a forecast. Dec 12 is partial (to the dashboard's 07:38 sync) and left out. Not a model: no seasonality, no change in spend, no billing-cycle effects.</div>
+    </div>
+    <div class="card nov" style="margin-bottom:12px;">
+      <h3 style="font-size:0.95rem;margin-bottom:4px;"><span class="novtag">Day by day</span>December so far — orders and cash, with where each is heading</h3>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:0 0 12px;">Each day read on its own from the dashboard's Overview tab (/?from=D&amp;to=D): Dec 1–10 as read on Dec 11 after that morning's sync, Dec 11 read on Dec 12 after the 07:33–07:38 sync (the Dec 1–11 totals on the dashboard match the daily rows). Dec 1–11 are full days; Dec 12 is partial and left out of every forecast. November's last two days and its final totals are kept at the bottom of the daily table. <b style="color:var(--text-secondary)">Run rate</b> repeats the month's full-day average; <b style="color:var(--text-secondary)">trend</b> fits a straight line through the full days, extended to month end and floored at zero. Hover a bar for that day.</p>
+
+      <h3 style="font-size:0.88rem;margin:4px 0 2px;">New orders per day</h3>
+      <div class="mix-legend" style="margin:4px 0 6px;"><span class="li"><span class="dot" style="background:var(--seq-3);border-radius:2px"></span>Paid ads</span><span class="li"><span class="dot" style="background:var(--good);border-radius:2px"></span>Organic</span><span class="li"><span style="width:16px;height:0;border-top:2px dashed var(--accent);flex:none"></span>Run rate (Dec 1–11 average)</span><span class="li"><span style="width:16px;height:0;border-top:2px dotted var(--text-muted);flex:none"></span>7-day average (Dec 5–11)</span><span class="li"><span style="width:16px;height:0;border-top:2px dotted var(--warning);flex:none"></span>Trend</span></div>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><svg class="dchart" viewBox="0 0 720 230" role="img" aria-label="Daily new orders, December 1 to 11, with run rate, 7-day average and trend to December 31" style="width:100%;min-width:560px;height:auto;display:block;">
+<rect x="280.3" y="14" width="429.7" height="182" fill="var(--surface-2)" opacity="0.55"/>
+<text x="286.3" y="26" font-size="10" fill="var(--text-muted)">Rest of December (Dec 12 partial, not shown)</text>
+<line x1="44" x2="710" y1="196.0" y2="196.0" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="199.5" font-size="10" text-anchor="end" fill="var(--text-muted)">0</text>
+<line x1="44" x2="710" y1="173.2" y2="173.2" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="176.8" font-size="10" text-anchor="end" fill="var(--text-muted)">2</text>
+<line x1="44" x2="710" y1="150.5" y2="150.5" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="154.0" font-size="10" text-anchor="end" fill="var(--text-muted)">4</text>
+<line x1="44" x2="710" y1="127.8" y2="127.8" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="131.2" font-size="10" text-anchor="end" fill="var(--text-muted)">6</text>
+<line x1="44" x2="710" y1="105.0" y2="105.0" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="108.5" font-size="10" text-anchor="end" fill="var(--text-muted)">8</text>
+<line x1="44" x2="710" y1="82.2" y2="82.2" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="85.8" font-size="10" text-anchor="end" fill="var(--text-muted)">10</text>
+<line x1="44" x2="710" y1="59.5" y2="59.5" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="63.0" font-size="10" text-anchor="end" fill="var(--text-muted)">12</text>
+<line x1="44" x2="710" y1="36.8" y2="36.8" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="40.2" font-size="10" text-anchor="end" fill="var(--text-muted)">14</text>
+<line x1="44" x2="710" y1="14.0" y2="14.0" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="17.5" font-size="10" text-anchor="end" fill="var(--text-muted)">16</text>
+<rect x="46.9" y="82.2" width="15.7" height="113.8" rx="2" fill="var(--seq-3)"/>
+<rect x="46.9" y="59.5" width="15.7" height="20.9" rx="2" fill="var(--good)"/>
+<text x="54.8" y="54.5" font-size="9.5" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace">12</text>
+<rect class="hit" x="44.0" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 1 (Tue)|12 new orders|10 paid · 2 organic|Ad spend 5,231 SAR"/>
+<rect x="68.4" y="36.8" width="15.7" height="159.2" rx="2" fill="var(--seq-3)"/>
+<rect x="68.4" y="25.4" width="15.7" height="9.5" rx="2" fill="var(--good)"/>
+<text x="76.2" y="20.4" font-size="9.5" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace">15</text>
+<rect class="hit" x="65.5" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 2 (Wed)|15 new orders|14 paid · 1 organic|Ad spend 6,584 SAR"/>
+<rect x="89.9" y="82.2" width="15.7" height="113.8" rx="2" fill="var(--seq-3)"/>
+<rect x="89.9" y="36.8" width="15.7" height="43.6" rx="2" fill="var(--good)"/>
+<text x="97.7" y="31.8" font-size="9.5" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace">14</text>
+<rect class="hit" x="87.0" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 3 (Thu)|14 new orders|10 paid · 4 organic|Ad spend 5,686 SAR"/>
+<rect x="111.4" y="93.6" width="15.7" height="102.4" rx="2" fill="var(--seq-3)"/>
+<rect x="111.4" y="82.2" width="15.7" height="9.5" rx="2" fill="var(--good)"/>
+<text x="119.2" y="77.2" font-size="9.5" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace">10</text>
+<rect class="hit" x="108.5" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 4 (Fri)|10 new orders|9 paid · 1 organic|Ad spend 6,097 SAR"/>
+<rect x="132.8" y="139.1" width="15.7" height="56.9" rx="2" fill="var(--seq-3)"/>
+<rect x="132.8" y="116.4" width="15.7" height="20.9" rx="2" fill="var(--good)"/>
+<text x="140.7" y="111.4" font-size="9.5" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace">7</text>
+<rect class="hit" x="129.9" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 5 (Sat)|7 new orders|5 paid · 2 organic|Ad spend 2,600 SAR"/>
+<rect x="154.3" y="161.9" width="15.7" height="34.1" rx="2" fill="var(--seq-3)"/>
+<text x="162.2" y="156.9" font-size="9.5" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace">3</text>
+<rect class="hit" x="151.4" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 6 (Sun)|3 new orders|3 paid · 0 organic|Ad spend 2,203 SAR"/>
+<rect x="175.8" y="93.6" width="15.7" height="102.4" rx="2" fill="var(--seq-3)"/>
+<rect x="175.8" y="70.9" width="15.7" height="20.9" rx="2" fill="var(--good)"/>
+<text x="183.7" y="65.9" font-size="9.5" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace">11</text>
+<rect class="hit" x="172.9" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 7 (Mon)|11 new orders|9 paid · 2 organic|Ad spend 1,916 SAR"/>
+<rect x="197.3" y="139.1" width="15.7" height="56.9" rx="2" fill="var(--seq-3)"/>
+<rect x="197.3" y="127.8" width="15.7" height="9.5" rx="2" fill="var(--good)"/>
+<text x="205.1" y="122.8" font-size="9.5" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace">6</text>
+<rect class="hit" x="194.4" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 8 (Tue)|6 new orders|5 paid · 1 organic|Ad spend 2,047 SAR"/>
+<rect x="218.8" y="139.1" width="15.7" height="56.9" rx="2" fill="var(--seq-3)"/>
+<rect x="218.8" y="127.8" width="15.7" height="9.5" rx="2" fill="var(--good)"/>
+<text x="226.6" y="122.8" font-size="9.5" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace">6</text>
+<rect class="hit" x="215.9" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 9 (Wed)|6 new orders|5 paid · 1 organic|Ad spend 2,142 SAR"/>
+<rect x="240.3" y="139.1" width="15.7" height="56.9" rx="2" fill="var(--seq-3)"/>
+<rect x="240.3" y="105.0" width="15.7" height="32.3" rx="2" fill="var(--good)"/>
+<text x="248.1" y="100.0" font-size="9.5" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace">8</text>
+<rect class="hit" x="237.4" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 10 (Thu)|8 new orders|5 paid · 3 organic|Ad spend 3,238 SAR"/>
+<rect x="261.7" y="139.1" width="15.7" height="56.9" rx="2" fill="var(--seq-3)"/>
+<rect x="261.7" y="127.8" width="15.7" height="9.5" rx="2" fill="var(--good)"/>
+<text x="269.6" y="122.8" font-size="9.5" text-anchor="middle" fill="var(--text-secondary)" font-family="IBM Plex Mono, monospace">6</text>
+<rect class="hit" x="258.8" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 11 (Fri)|6 new orders|5 paid · 1 organic|Ad spend 3,034 SAR"/>
+<line x1="291.1" y1="94.6" x2="699.3" y2="94.6" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="291.1" y1="119.6" x2="699.3" y2="119.6" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
+<text x="699.3" y="88.6" font-size="10" text-anchor="end" fill="var(--text-secondary)">run rate 8.9/day · 7-day average 6.7/day</text>
+<line x1="291.1" y1="148.0" x2="406.9" y2="196.0" stroke="var(--warning)" stroke-width="2" stroke-dasharray="2 3"/>
+<text x="412.9" y="188" font-size="10" fill="var(--text-secondary)">trend reaches 0 ~Dec 17</text>
+<text x="54.8" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 1</text>
+<text x="140.7" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 5</text>
+<text x="248.1" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 10</text>
+<text x="355.5" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 15</text>
+<text x="462.9" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 20</text>
+<text x="570.4" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 25</text>
+<text x="699.3" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 31</text>
+</svg></div>
+      <div class="tile-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:10px 0 6px;">
+        <div class="tile flag"><div class="t-label">Run-rate forecast</div><div class="t-value">~276</div><div class="t-delta up good">▲ 53% vs November's 180</div><div class="t-foot">98 + 8.9 a day × 20 · the last 7 days' pace (6.7 a day, Dec 5–11) gives ~232</div></div>
+        <div class="tile"><div class="t-label">November's average</div><div class="t-value">~218</div><div class="t-delta">▲ 21% vs November</div><div class="t-foot">98 + 6.0 a day × 20</div></div>
+        <div class="tile"><div class="t-label">Trend forecast</div><div class="t-value">~112</div><div class="t-delta">not credible</div><div class="t-foot">98 + the line through Dec 1–11 (falls 0.78 a day; floored at zero, which it reaches around Dec 17)</div></div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-secondary);margin:4px 0 16px;"><b>December's first eleven days brought 98 orders (12, 15, 14, 10, 7, 3, 11, 6, 6, 8, 6): Dec 11 had 6 (5 paid, 1 organic) on 3,034 SAR of spend.</b> The dashboard puts Dec 1–11 104% ahead of Nov 1–11 (48). The last 7 days (Dec 5–11) brought 47, 40.5% fewer than Nov 28–Dec 4 (79). Total spend ran 5,231–6,584 SAR a day on Dec 1–4, fell to 1,916–2,600 on Dec 5–9 and ran 3,034–3,238 on Dec 10–11, and orders followed it (12.75 a day on Dec 1–4, 6.6 a day on Dec 5–9, 7 a day on Dec 10–11). Both channels were cut on Dec 5–9: Meta from about 3,400–4,200 SAR a day on Dec 3–4 to 1,100–1,800, TikTok from about 1,950–2,300 on Dec 2–4 to 490–830. At the run rate December reaches ~276, at the last 7 days' pace ~232, and back at November's average ~218. Getting back toward 300 depends mainly on whether spend returns to the ~5,000–6,500 SAR a day of Dec 1–4.</p>
+
+      <h3 style="font-size:0.88rem;margin:4px 0 2px;">Cash collected per day</h3>
+      <div class="mix-legend" style="margin:4px 0 6px;"><span class="li"><span class="dot" style="background:var(--seq-3);border-radius:2px"></span>Cash collected that day</span><span class="li"><span style="width:16px;height:0;border-top:2px dashed var(--accent);flex:none"></span>Run rate (Dec 1–11 average)</span><span class="li"><span style="width:16px;height:0;border-top:2px dotted var(--text-muted);flex:none"></span>7-day average (Dec 5–11)</span><span class="li"><span style="width:16px;height:0;border-top:2px dashed var(--text-muted);flex:none"></span>MRR cross-check</span><span class="li"><span style="width:16px;height:0;border-top:2px dotted var(--warning);flex:none"></span>Trend</span></div>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;"><svg class="dchart" viewBox="0 0 720 230" role="img" aria-label="Daily cash collected, December 1 to 11, with run rate, 7-day average, MRR cross-check and trend to December 31" style="width:100%;min-width:560px;height:auto;display:block;">
+<rect x="280.3" y="14" width="429.7" height="182" fill="var(--surface-2)" opacity="0.55"/>
+<text x="286.3" y="26" font-size="10" fill="var(--text-muted)">Rest of December (Dec 12 partial, not shown)</text>
+<line x1="44" x2="710" y1="196.0" y2="196.0" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="199.5" font-size="10" text-anchor="end" fill="var(--text-muted)">0</text>
+<line x1="44" x2="710" y1="150.5" y2="150.5" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="154.0" font-size="10" text-anchor="end" fill="var(--text-muted)">4k</text>
+<line x1="44" x2="710" y1="105.0" y2="105.0" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="108.5" font-size="10" text-anchor="end" fill="var(--text-muted)">8k</text>
+<line x1="44" x2="710" y1="59.5" y2="59.5" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="63.0" font-size="10" text-anchor="end" fill="var(--text-muted)">12k</text>
+<line x1="44" x2="710" y1="14.0" y2="14.0" stroke="var(--border)" stroke-width="1"/>
+<text x="38" y="17.5" font-size="10" text-anchor="end" fill="var(--text-muted)">16k</text>
+<rect x="46.9" y="54.8" width="15.7" height="141.2" rx="2" fill="var(--seq-3)"/>
+<rect class="hit" x="44.0" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 1 (Tue)|12,410 SAR collected|36 payments · 2 refunds"/>
+<rect x="68.4" y="42.4" width="15.7" height="153.6" rx="2" fill="var(--seq-3)"/>
+<rect class="hit" x="65.5" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 2 (Wed)|13,505 SAR collected|37 payments · no refunds"/>
+<rect x="89.9" y="67.3" width="15.7" height="128.7" rx="2" fill="var(--seq-3)"/>
+<rect class="hit" x="87.0" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 3 (Thu)|11,315 SAR collected|31 payments · no refunds"/>
+<rect x="111.4" y="92.2" width="15.7" height="103.8" rx="2" fill="var(--seq-3)"/>
+<rect class="hit" x="108.5" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 4 (Fri)|9,125 SAR collected|25 payments · no refunds"/>
+<rect x="132.8" y="75.6" width="15.7" height="120.4" rx="2" fill="var(--seq-3)"/>
+<rect class="hit" x="129.9" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 5 (Sat)|10,585 SAR collected|29 payments · no refunds"/>
+<rect x="154.3" y="87.7" width="15.7" height="108.3" rx="2" fill="var(--seq-3)"/>
+<rect class="hit" x="151.4" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 6 (Sun)|9,520 SAR collected|25 payments · no refunds"/>
+<rect x="175.8" y="45.1" width="15.7" height="150.9" rx="2" fill="var(--seq-3)"/>
+<rect class="hit" x="172.9" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 7 (Mon)|13,270 SAR collected|36 payments · no refunds"/>
+<rect x="197.3" y="100.5" width="15.7" height="95.5" rx="2" fill="var(--seq-3)"/>
+<rect class="hit" x="194.4" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 8 (Tue)|8,395 SAR collected|23 payments · no refunds"/>
+<rect x="218.8" y="63.1" width="15.7" height="132.9" rx="2" fill="var(--seq-3)"/>
+<rect class="hit" x="215.9" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 9 (Wed)|11,680 SAR collected|32 payments · no refunds"/>
+<rect x="240.3" y="75.6" width="15.7" height="120.4" rx="2" fill="var(--seq-3)"/>
+<rect class="hit" x="237.4" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 10 (Thu)|10,585 SAR collected|29 payments · no refunds"/>
+<rect x="261.7" y="129.6" width="15.7" height="66.4" rx="2" fill="var(--seq-3)"/>
+<rect class="hit" x="258.8" y="14" width="21.5" height="182" fill="transparent" data-tip="Dec 11 (Fri)|5,840 SAR collected|16 payments · no refunds"/>
+<line x1="291.1" y1="75.8" x2="699.3" y2="75.8" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="291.1" y1="82.5" x2="699.3" y2="82.5" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
+<text x="699.3" y="69.8" font-size="10" text-anchor="end" fill="var(--text-secondary)">run rate 10.6k/day · 7-day average 10.0k/day</text>
+<line x1="291.1" y1="96.7" x2="699.3" y2="96.7" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="6 3"/>
+<text x="699.3" y="109.7" font-size="10" text-anchor="end" fill="var(--text-secondary)">MRR cross-check 8.7k/day</text>
+<line x1="291.1" y1="102.0" x2="699.3" y2="184.9" stroke="var(--warning)" stroke-width="2" stroke-dasharray="2 3"/>
+<text x="699.3" y="172" font-size="10" text-anchor="end" fill="var(--text-secondary)">trend ~1.0k/day by Dec 31</text>
+<text x="54.8" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 1</text>
+<text x="140.7" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 5</text>
+<text x="248.1" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 10</text>
+<text x="355.5" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 15</text>
+<text x="462.9" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 20</text>
+<text x="570.4" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 25</text>
+<text x="699.3" y="211" font-size="10" text-anchor="middle" fill="var(--text-muted)">Dec 31</text>
+</svg></div>
+      <div class="tile-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:10px 0 6px;">
+        <div class="tile"><div class="t-label">Run-rate forecast</div><div class="t-value">~328k <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div><div class="t-delta">overstated: early-month billing days</div><div class="t-foot">116,230 + 10,566 a day × 20 · the last 7 days' pace (9,982 a day, Dec 5–11) gives ~316k</div></div>
+        <div class="tile"><div class="t-label">November's average</div><div class="t-value">~304k <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div><div class="t-delta up good">▲ 8% vs November</div><div class="t-foot">116,230 + 9,410 a day × 20</div></div>
+        <div class="tile flag"><div class="t-label">MRR cross-check</div><div class="t-value">~291k <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div><div class="t-delta">▲ 3% vs November (282,300)</div><div class="t-foot">MRR 266,840 on the Dec 11 snapshot × 1.09, November's cash-to-MRR ratio</div></div>
+        <div class="tile"><div class="t-label">Trend forecast</div><div class="t-value">~209k <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div><div class="t-delta">▼ 26% vs November · not credible</div><div class="t-foot">116,230 + the line through Dec 1–11 (falls ~384 a day, from ~8.3k on Dec 12 to ~1.0k on Dec 31; Dec 11's low day pulls it down); cash follows billing dates, not a line</div></div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-secondary);margin:4px 0 12px;"><b>December's cash has run above November's daily average on eight of eleven full days; Dec 11 collected 5,840 SAR, the lowest day so far.</b> Dec 1 collected 12,410 SAR (36 payments, 2 refunds of 730 SAR), Dec 2 13,505 (37), Dec 3 11,315 (31), Dec 4 9,125 (25), Dec 5 10,585 (29), Dec 6 9,520 (25), Dec 7 13,270 (36), Dec 8 8,395 (23), Dec 9 11,680 (32), Dec 10 10,585 (29) and Dec 11 5,840 (16), against November's 9,410 a day. Dec 1–11 took 116,230 SAR, 4.8% ahead of Nov 1–11 on the dashboard's same-days comparison. The last 7 days (Dec 5–11) took 69,875, 15.7% below Nov 28–Dec 4 (82,855), partly because Dec 1–3's heavy renewal days sit in the earlier week. Daily cash swings with each member's billing date, and the month's first days carry heavy renewals, so the run rate (~328k) overstates it, and the trend line (~209k) mostly extends Dec 11's low day. Read December as <b>~291k–304k SAR</b> for now: the MRR cross-check is the cautious end and November's daily average the upper.</p>
+
+      <details>
+        <summary style="font-size:0.78rem;font-weight:600;color:var(--accent-ink);cursor:pointer;">Daily table</summary>
+        <table style="width:100%;border-collapse:collapse;font-size:0.76rem;margin-top:8px;">
+          <thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);"><th style="padding:5px 8px;">Day</th><th style="padding:5px 8px;">New orders</th><th style="padding:5px 8px;">Paid / organic</th><th style="padding:5px 8px;">Cash (SAR)</th><th style="padding:5px 8px;">Payments</th><th style="padding:5px 8px;">Ad spend (SAR)</th></tr></thead>
+          <tbody style="font-family:'IBM Plex Mono',monospace;">
+                    <tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 8px;font-family:inherit;">Dec 1 · Tue</td><td style="padding:5px 8px;">12</td><td style="padding:5px 8px;">10 / 2</td><td style="padding:5px 8px;">12,410</td><td style="padding:5px 8px;">36</td><td style="padding:5px 8px;">5,231</td></tr><tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 8px;font-family:inherit;">Dec 2 · Wed</td><td style="padding:5px 8px;">15</td><td style="padding:5px 8px;">14 / 1</td><td style="padding:5px 8px;">13,505</td><td style="padding:5px 8px;">37</td><td style="padding:5px 8px;">6,584</td></tr><tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 8px;font-family:inherit;">Dec 3 · Thu</td><td style="padding:5px 8px;">14</td><td style="padding:5px 8px;">10 / 4</td><td style="padding:5px 8px;">11,315</td><td style="padding:5px 8px;">31</td><td style="padding:5px 8px;">5,686</td></tr><tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 8px;font-family:inherit;">Dec 4 · Fri</td><td style="padding:5px 8px;">10</td><td style="padding:5px 8px;">9 / 1</td><td style="padding:5px 8px;">9,125</td><td style="padding:5px 8px;">25</td><td style="padding:5px 8px;">6,097</td></tr><tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 8px;font-family:inherit;">Dec 5 · Sat</td><td style="padding:5px 8px;">7</td><td style="padding:5px 8px;">5 / 2</td><td style="padding:5px 8px;">10,585</td><td style="padding:5px 8px;">29</td><td style="padding:5px 8px;">2,600</td></tr><tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 8px;font-family:inherit;">Dec 6 · Sun</td><td style="padding:5px 8px;">3</td><td style="padding:5px 8px;">3 / 0</td><td style="padding:5px 8px;">9,520</td><td style="padding:5px 8px;">25</td><td style="padding:5px 8px;">2,203</td></tr><tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 8px;font-family:inherit;">Dec 7 · Mon</td><td style="padding:5px 8px;">11</td><td style="padding:5px 8px;">9 / 2</td><td style="padding:5px 8px;">13,270</td><td style="padding:5px 8px;">36</td><td style="padding:5px 8px;">1,916</td></tr><tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 8px;font-family:inherit;">Dec 8 · Tue</td><td style="padding:5px 8px;">6</td><td style="padding:5px 8px;">5 / 1</td><td style="padding:5px 8px;">8,395</td><td style="padding:5px 8px;">23</td><td style="padding:5px 8px;">2,047</td></tr><tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 8px;font-family:inherit;">Dec 9 · Wed</td><td style="padding:5px 8px;">6</td><td style="padding:5px 8px;">5 / 1</td><td style="padding:5px 8px;">11,680</td><td style="padding:5px 8px;">32</td><td style="padding:5px 8px;">2,142</td></tr><tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 8px;font-family:inherit;">Dec 10 · Thu</td><td style="padding:5px 8px;">8</td><td style="padding:5px 8px;">5 / 3</td><td style="padding:5px 8px;">10,585</td><td style="padding:5px 8px;">29</td><td style="padding:5px 8px;">3,238</td></tr><tr style="border-bottom:1px solid var(--border);"><td style="padding:5px 8px;font-family:inherit;">Dec 11 · Fri</td><td style="padding:5px 8px;">6</td><td style="padding:5px 8px;">5 / 1</td><td style="padding:5px 8px;">5,840</td><td style="padding:5px 8px;">16</td><td style="padding:5px 8px;">3,034</td></tr><tr style="font-weight:600;"><td style="padding:5px 8px;font-family:inherit;">Dec 1–11</td><td style="padding:5px 8px;">98</td><td style="padding:5px 8px;">80 / 18</td><td style="padding:5px 8px;">116,230</td><td style="padding:5px 8px;">319</td><td style="padding:5px 8px;">40,778</td></tr><tr style="color:var(--text-muted);border-top:1px solid var(--border-strong);"><td style="padding:5px 8px;font-family:inherit;">Nov 29 · Sun</td><td style="padding:5px 8px;">10</td><td style="padding:5px 8px;">6 / 4</td><td style="padding:5px 8px;">13,870</td><td style="padding:5px 8px;">38</td><td style="padding:5px 8px;">3,341</td></tr><tr style="color:var(--text-muted);"><td style="padding:5px 8px;font-family:inherit;">Nov 30 · Mon</td><td style="padding:5px 8px;">14</td><td style="padding:5px 8px;">11 / 3</td><td style="padding:5px 8px;">13,870</td><td style="padding:5px 8px;">38</td><td style="padding:5px 8px;">3,325</td></tr><tr style="color:var(--text-muted);font-weight:600;"><td style="padding:5px 8px;font-family:inherit;">November final</td><td style="padding:5px 8px;">180</td><td style="padding:5px 8px;">151 / 29</td><td style="padding:5px 8px;">282,300</td><td style="padding:5px 8px;">774</td><td style="padding:5px 8px;">68,327</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.72rem;color:var(--text-muted);margin:6px 0 0;">Ad spend is complete for every day now: the Meta sync recovered on Dec 10 and backfilled Dec 3–9, which until then had shown TikTok only (488–2,254 SAR a day). Dec 11's paid/organic is rounded from 83% / 17% of 6 (5 / 1), and Dec 10's from 63% / 38% of 8 (5 / 3). The dashboard's Dec 1–11 spend total is 40,778 SAR (the daily figures sum to 40,778; Dec 1–10's 37,743 + Dec 11's 3,034 differ by 1 through rounding). Paid/organic per day is rounded from the dashboard's daily percentage split; the Dec 1–11 card reads 82% / 18% of 98 (80 / 18). Nov 28's ad spend now reads 2,881 SAR (it read 1,509 on Nov 29 while the Meta sync had failed), which is why November's total spend is 68,327 rather than the sum shown on Nov 29.</p>
+      </details>
+      <div id="dtip" style="position:fixed;pointer-events:none;display:none;z-index:50;background:var(--surface);border:1px solid var(--border-strong);border-radius:8px;padding:7px 10px;font-size:0.74rem;color:var(--text-primary);box-shadow:var(--shadow);max-width:220px;"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px;">
+      <h3 style="font-size:0.95rem;margin-bottom:4px;"><span class="mtag">Nov final</span>How November closed against the Nov 29 forecast</h3>
+      <div class="tile-grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:8px 0 10px;">
+        <div class="tile"><div class="t-label">New orders</div><div class="t-value">180</div><div class="t-delta up good">▲ 9–13 above the forecast (~167–171)</div><div class="t-foot">Nov 29: 10 · Nov 30: 14 · goal 300 missed by 120</div></div>
+        <div class="tile"><div class="t-label">Cash collected</div><div class="t-value">282,300 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div><div class="t-delta up good">▲ ~9k–16k above the forecast (~266k–273k)</div><div class="t-foot">▼ 1.6% vs October · ▼ 14% vs September</div></div>
+        <div class="tile"><div class="t-label">Paying subscribers</div><div class="t-value">697</div><div class="t-delta up good">▲ 14 above the forecast (~683)</div><div class="t-foot">▼ 19 vs Oct 31 (716)</div></div>
+        <div class="tile"><div class="t-label">MRR, paid now</div><div class="t-value">254,795 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div><div class="t-delta up good">▲ ~4.8k above the forecast (~250k)</div><div class="t-foot">▼ 2.7% vs Oct 31 (261,732)</div></div>
+        <div class="tile"><div class="t-label">Ad spend</div><div class="t-value">68,327 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div><div class="t-delta">▲ 29% vs October (52,800)</div><div class="t-foot">forecast was ~65k; the last two days ran 3,341 and 3,325</div></div>
+      </div>
+    </div>
+    <div class="tile-grid">
+      <div class="tile nov flag">
+        <div class="t-label">New orders (December)</div>
+        <div class="t-value">~218–276</div>
+        <div class="t-delta">November's average → run rate</div>
+        <div class="t-foot">98 on Dec 1–11 · last 7 days' pace ~232 · trend ~112 (not credible) · November final 180 · no December goal recorded on this page yet</div>
+      </div>
+      <div class="tile nov">
+        <div class="t-label">Cash collected</div>
+        <div class="t-value">~291k–304k <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+        <div class="t-delta">▲ 3% to ▲ 8% vs November (282,300)</div>
+        <div class="t-foot">MRR cross-check → November's daily average · 116,230 on Dec 1–11 · run rate ~328k · trend ~209k (not credible)</div>
+      </div>
+      <div class="tile nov">
+        <div class="t-label">Ad spend</div>
+        <div class="t-value">~86k–90k <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+        <div class="t-delta">November's 2,278 a day → the last 7 days' 2,454</div>
+        <div class="t-foot">40,778 on Dec 1–11 + 20 days at either pace · Dec 1–11's own run rate (3,707 a day) gives ~115k · November final 68,327</div>
+      </div>
+      <div class="tile nov">
+        <div class="t-label">Blended CAC</div>
+        <div class="t-value">416 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+        <div class="t-delta up bad">▲ vs 380 in November</div>
+        <div class="t-foot">December so far (40,778 ÷ 98, Dec 1–11) · 401 over the last 30 days (Retention, Dec 12 after the sync) · November final 380 (68,327 ÷ 180) · October 274</div>
+      </div>
+      <div class="tile nov">
+        <div class="t-label">Paying subscribers</div>
+        <div class="t-value">730</div>
+        <div class="t-delta up good">▲ 33 since Nov 30</div>
+        <div class="t-foot">Dec 11 snapshot (736 on Dec 10) · too early to project to Dec 31</div>
+      </div>
+      <div class="tile nov">
+        <div class="t-label">MRR, paid now</div>
+        <div class="t-value">266,840 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+        <div class="t-delta up good">▲ 12,045 since Nov 30</div>
+        <div class="t-foot">Dec 11 snapshot (Stripe basis 295,077); 269,030 (296,902) on Dec 10</div>
+      </div>
+      <div class="tile nov">
+        <div class="t-label">Joiners / leavers</div>
+        <div class="t-value">+98 / −70</div>
+        <div class="t-delta up good">net +28 so far</div>
+        <div class="t-foot">Dec 1–11, full days (Overview; the Stripe-style in/out card reads +100 / −70 for December to date, net +30) · November: +180 / −199 (net −19)</div>
+      </div>
+      <div class="tile nov">
+        <div class="t-label">Churn</div>
+        <div class="t-value">24.2%</div>
+        <div class="t-foot">rolling 30 days to Dec 11, full days (188 of 776) · Proper SaaS November final 24.5% · December month to date 8.9% (Dec 1–12)</div>
       </div>
     </div>
   </section>
@@ -326,116 +637,199 @@
   <section id="numbers">
     <div class="section-head">
       <div><span class="eyebrow">From Maher's dashboard · Overview &amp; Retention tabs</span><h2>Monthly numbers</h2></div>
-      <div class="section-note">MRR pulled from the Overview tile · corrected Sep 19: the two MRR figures are two calculation bases for the <i>same</i> day (paid-now vs. paid+in-retry), not this-month-vs-last-month.</div>
+      <div class="section-note">MRR pulled from the Overview tile · the two MRR figures are two calculation bases for the <i>same</i> day (paid-now vs. paid+in-retry), not this-month-vs-last-month. Columns roll monthly: October final, November final, December so far.</div>
     </div>
-    <div class="tile-grid">
-      <div class="tile">
-        <div class="t-label">MRR</div>
-        <div class="t-value">266,112</div>
-        <div class="t-delta down bad">▼ 11.1% vs same days last month</div>
-        <div class="t-foot">Paid-now basis, today. Stripe basis (paid+in retry) is 317,342. Sep 30 close: 291,390.</div>
+    <div class="mrow">
+      <div class="mrow-h">MRR — paid now</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Oct 31</span>MRR</div>
+          <div class="t-value">261,732 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-delta down bad">▼ 10.2% vs Sep 30 (291,390)</div>
+          <div class="t-foot">Stripe basis (paid + in retry): 301,647 · Ezdhar one-time: 1,795 SAR</div>
+        </div>
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Nov 30</span>MRR</div>
+          <div class="t-value">254,795 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-delta down bad">▼ 2.9% vs same days last month</div>
+          <div class="t-foot">Stripe basis (paid + in retry): 284,127 · Ezdhar one-time: 0 SAR · ▼ 2.7% vs Oct 31 · the Nov 29 forecast was ~250,000</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Dec 11</span>MRR</div>
+          <div class="t-value">266,840 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-delta up good">▲ 12,045 vs Nov 30</div>
+          <div class="t-foot">Stripe basis (paid + in retry): 295,077 · <b style="color:var(--accent-ink)">▲ 6% vs same days last month</b> · Ezdhar one-time: 0 SAR · 269,030 (296,902) on Dec 10</div>
+        </div>
       </div>
-      <div class="tile">
-        <div class="t-label">Active Subscribers</div>
-        <div class="t-value">728</div>
-        <div class="t-delta down bad">▼ 11%</div>
-        <div class="t-foot">83.9% of all subscriptions · 140 in payment retry · Sep: +238 / −227 · Oct 1–18: +117 / −146</div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">Ad spend (Meta + TikTok, incl. platform fees)</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Oct final</span>Marketing spend</div>
+          <div class="t-value">52,800 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-delta down good">▼ 18.1% vs September (64,474)</div>
+          <div class="t-foot">Meta 29,224 · TikTok 23,575</div>
+        </div>
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Nov final</span>Marketing spend</div>
+          <div class="t-value">68,327 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-delta ">▲ 32% vs Oct 1–30 (51,750)</div>
+          <div class="t-foot">Meta 43,780 · TikTok 24,547 · 61,145 billed + 7,182 platform fees · Nov 28's Meta spend has been backfilled (now 2,881 SAR that day)</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Dec so far</span>Marketing spend (Dec 1–11)</div>
+          <div class="t-value">40,778 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-delta ">3,707 a day, ▲ 63% on November's 2,278 a day</div>
+          <div class="t-foot">Meta 27,133 · TikTok 13,645 · 36,531 billed + 4,246 fees · ▲ 141% vs Nov 1–11 (16,900)<br><b style="color:var(--accent-ink)">Outlook: ~86k–90k SAR for December at November's or the last 7 days' daily pace (~115k at Dec 1–11's own run rate)</b></div>
+        </div>
       </div>
-      <div class="tile">
-        <div class="t-label">New Sales (Sep final)</div>
-        <div class="t-value">238</div>
-        <div class="t-delta down bad">▼ 41.1% vs Aug 1–30</div>
-        <div class="t-foot">Target: 400/month sustained (Aug hit 419) · Oct 1–18: 117 (▼ 29.9% vs Sep 1–18)</div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">CAC — ad spend per new subscriber (organic included)</div>
+      <div class="three-col">
+        <div class="tile flag">
+          <div class="t-label"><span class="mtag">Oct final</span>CAC</div>
+          <div class="t-value">274 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-foot">Blended, October final · 304 SAR over Oct 17–30</div>
+        </div>
+        <div class="tile flag">
+          <div class="t-label"><span class="mtag">Nov final</span>CAC</div>
+          <div class="t-value">380 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-delta up bad">▲ vs 274 in October</div>
+          <div class="t-foot">68,327 SAR ÷ 180 new subscribers · cost per ad-traced sale 589 SAR</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Dec so far</span>CAC (Dec 1–11)</div>
+          <div class="t-value">416 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-delta up bad">▲ vs 380 in November</div>
+          <div class="t-foot">40,778 ÷ 98 (the Marketing tab also reads 416) · <b style="color:var(--accent-ink)">401 SAR over the last 30 days (Retention tab, Dec 12)</b> · cost per ad-traced sale 658 SAR</div>
+        </div>
       </div>
-      <div class="tile">
-        <div class="t-label">New-Joiner Revenue</div>
-        <div class="t-value">98,430 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
-        <div class="t-foot">September's 239-member cohort as of Oct 3, when it was mostly first payments (Retention cohort table). It's 132,010 now that some have renewed. Oct 1–18 cohort: 43,435 SAR from 117 joiners.</div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">LTV : CAC</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Oct 31</span>LTV : CAC</div>
+          <div class="t-value">4.3×</div>
+          <div class="t-foot">LTV 1,165 SAR at the time ÷ CAC 274 SAR · above the 3× health bar</div>
+        </div>
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Nov final</span>LTV : CAC</div>
+          <div class="t-value">3.1×</div>
+          <div class="t-foot">LTV 1,166 SAR (Dec 12) ÷ November's CAC of 380 SAR</div>
+        </div>
+        <div class="tile nov flag">
+          <div class="t-label"><span class="novtag">Dec 12</span>LTV : CAC</div>
+          <div class="t-value">2.9×</div>
+          <div class="t-foot">LTV 1,166 SAR against 401 SAR CAC (last 30 days, Retention tab, Dec 12) · <b style="color:var(--critical)">still below the 3× health bar (3.1× on November's own CAC)</b></div>
+        </div>
       </div>
-      <div class="tile flag">
-        <div class="t-label">Churn Rate</div>
-        <div class="t-value">28.5%</div>
-        <div class="t-delta up bad">▲ 5.9 pts <span style="color:var(--text-muted);font-weight:500">(last 30 days vs. the 30 to Sep 17)</span></div>
-        <div class="t-foot">13.0% payment failed + 15.5% chose to leave · 267 of 937 left (Sep 18–Oct 17) · Retention "Proper SaaS" Oct 1–18: 17%</div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">New-joiner revenue (that month's signups)</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Oct cohort</span>New-joiner revenue</div>
+          <div class="t-value">73,730 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-foot">193 joiners, as first read · 141,255 SAR now that some have renewed (avg 732, Dec 12)</div>
+        </div>
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Nov cohort</span>New-joiner revenue</div>
+          <div class="t-value">82,095 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-foot">180 joiners · 456 SAR average (lifted by one 2,555 SAR full-program payment; includes early December renewals) · 2.60% refund rate (Retention cohort table, Dec 12)</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Dec cohort</span>New-joiner revenue</div>
+          <div class="t-value">44,895 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
+          <div class="t-foot">101 joiners so far (cohort table, Dec 1–12 to date; 98 on Dec 1–11's full days) · 445 SAR average · 0% refunded</div>
+        </div>
       </div>
-      <div class="tile">
-        <div class="t-label">Cash Collected (Sep final)</div>
-        <div class="t-value">328,327</div>
-        <div class="t-delta up good">▲ 3.2% vs Aug 1–30</div>
-        <div class="t-foot">887 payments · net of 3,285 SAR refunded (9) · Oct 1–18: 181,037 (▼ 13.4%)</div>
-      </div>
-      <div class="tile">
-        <div class="t-label">Marketing Spend (Sep final)</div>
-        <div class="t-value">64,474 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
-        <div class="t-delta down good">▼ 24.4% vs Aug 1–30</div>
-        <div class="t-foot">Meta + TikTok, incl. platform fees · Oct 1–18: 30,004 SAR</div>
-      </div>
-      <div class="tile">
-        <div class="t-label">At Risk</div>
-        <div class="t-value">140 <span style="font-size:0.8rem;color:var(--text-muted)">members</span></div>
-        <div class="t-foot">16% of base · 51,230 SAR at stake (118 on Oct 10, 139 on Sep 27)</div>
-      </div>
-      <div class="tile flag">
-        <div class="t-label">CAC</div>
-        <div class="t-value">271 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
-        <div class="t-foot">Blended, September (Marketing tab) · 261 SAR over the last 30 days · Oct 1–18: 256 SAR</div>
-      </div>
-      <div class="tile">
-        <div class="t-label">LTV : CAC</div>
-        <div class="t-value">4.5<span style="font-size:0.8rem;color:var(--text-muted)">×</span></div>
-        <div class="t-foot">LTV 1,185 SAR (cohort-survival, net of refunds; was 1,254 on Sep 27) · still above the 3× health bar</div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">At risk — members whose payment is retrying</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Oct 31</span>At risk</div>
+          <div class="t-value">109 members</div>
+          <div class="t-foot">13% of base · 39,915 SAR at stake</div>
+        </div>
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Nov 30</span>At risk</div>
+          <div class="t-value">80 members</div>
+          <div class="t-foot">10% of base · 29,332 SAR at stake (91 on Nov 28, 92 on Nov 29)</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Dec 11</span>At risk</div>
+          <div class="t-value">77 members</div>
+          <div class="t-foot">9.5% of base · 28,237 SAR at stake (Dec 11 snapshot; 78 on Dec 4, 76 on Dec 8–10, 79 on Dec 7, 82 on Dec 6; 74 on Dec 3 is still the lowest reading on this page)</div>
+        </div>
       </div>
     </div>
 
-    <div class="card" style="margin-top:12px;">
-      <h3 style="font-size:0.88rem;margin-bottom:4px;">Last 7 days vs. the 7 days before</h3>
-      <p style="font-size:0.76rem;color:var(--text-muted);margin:0 0 10px;">Oct 11–17 vs. Oct 4–10. Both are full days only; today (Oct 18) is left out because it's still partial. MRR and Active Subscribers are point-in-time snapshots taken at the end of each week, not sums. Everything else is the total for that week.</p>
+    <div class="card nov" style="margin-top:12px;">
+      <h3 style="font-size:0.88rem;margin-bottom:4px;"><span class="novtag">Latest week</span>Last 7 days vs. the 7 days before</h3>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:0 0 10px;">Dec 5–11 vs. Nov 28–Dec 4 (refreshed Dec 12 after the 07:38 sync from the dashboard's custom date ranges; both columns read today). Both are full days; Dec 12 is partial and left out. MRR and Active Subscribers are point-in-time snapshots taken at the end of each week, not sums. Everything else is the total for that week. Meta's spend is complete in both weeks (its sync failed Dec 3–9 and has backfilled). *Ad-traced figures credit sales by GHL lead source. The GHL Contacts sync succeeded on every run in the last 7 days (6 OK / 0 failed), so lead-source credit should be current. Still, 36.6% of the week's new contacts (127) carry no source (37.9% the week before), and 22 of the week's 47 sales name no platform (10 carry no ad signal at all), so treat the platform split as soft.</p>
       <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
         <thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);">
-          <th style="padding:6px 8px 6px 0;">Metric</th><th style="padding:6px 8px;">Oct 4–10</th><th style="padding:6px 8px;">Oct 11–17</th><th style="padding:6px 0 6px 8px;">Change</th>
+          <th style="padding:6px 8px 6px 0;">Metric</th><th style="padding:6px 8px;">Nov 28–Dec 4</th><th style="padding:6px 8px;">Dec 5–11</th><th style="padding:6px 0 6px 8px;">Change</th>
         </tr></thead>
         <tbody style="font-family:'IBM Plex Mono',monospace;">
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">MRR (paid now, at week end)</td><td style="padding:6px 8px;">273,542 SAR</td><td style="padding:6px 8px;">266,112 SAR</td><td style="padding:6px 0 6px 8px;color:var(--critical);">▼ 7,430 SAR (-2.7%)</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">MRR (paid + in retry, at week end)</td><td style="padding:6px 8px;">316,612 SAR</td><td style="padding:6px 8px;">316,247 SAR</td><td style="padding:6px 0 6px 8px;">flat (▼ 365 SAR)</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Active Subscribers (at week end)</td><td style="padding:6px 8px;">748 (866 incl. retry)</td><td style="padding:6px 8px;">728 (865 incl. retry)</td><td style="padding:6px 0 6px 8px;color:var(--warning);">▼ 20 paid; flat incl. retry</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Joined / left</td><td style="padding:6px 8px;">+50 / −71 (net −21)</td><td style="padding:6px 8px;">+50 / −46 (net +4)</td><td style="padding:6px 0 6px 8px;color:var(--good);">First week with more joining than leaving</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">New Sales</td><td style="padding:6px 8px;">50</td><td style="padding:6px 8px;">50</td><td style="padding:6px 0 6px 8px;">flat</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Cash Collected</td><td style="padding:6px 8px;">78,970 SAR</td><td style="padding:6px 8px;">63,042 SAR</td><td style="padding:6px 0 6px 8px;color:var(--critical);">▼ 15,928 SAR (-20.2%)</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Refunds</td><td style="padding:6px 8px;">730 SAR (2)</td><td style="padding:6px 8px;">1,460 SAR (4)</td><td style="padding:6px 0 6px 8px;color:var(--warning);">▲ 2 refunds</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Ad Spend</td><td style="padding:6px 8px;">11,911 SAR</td><td style="padding:6px 8px;">12,996 SAR</td><td style="padding:6px 0 6px 8px;">▲ 1,085 SAR (+9.1%)</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Ad-traced sales</td><td style="padding:6px 8px;">39</td><td style="padding:6px 8px;">32</td><td style="padding:6px 0 6px 8px;color:var(--critical);">▼ 7 (-17.9%)</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Cost per sale (ads)</td><td style="padding:6px 8px;">305 SAR</td><td style="padding:6px 8px;">406 SAR</td><td style="padding:6px 0 6px 8px;color:var(--critical);">▲ 101 SAR (+33%)</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">CAC (blended)</td><td style="padding:6px 8px;">238 SAR</td><td style="padding:6px 8px;">260 SAR</td><td style="padding:6px 0 6px 8px;color:var(--warning);">▲ 22 SAR (+9.2%)</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">ROAS (first-purchase / projected LTV)</td><td style="padding:6px 8px;">1.2 / 3.9</td><td style="padding:6px 8px;">0.9 / 2.9</td><td style="padding:6px 0 6px 8px;color:var(--critical);">▼ 24.8%; projected below the 3.0 target</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Meta — spend → sales · ROAS</td><td style="padding:6px 8px;">5,317 SAR → 22 · 1.51</td><td style="padding:6px 8px;">6,632 SAR → 21 · 1.16</td><td style="padding:6px 0 6px 8px;color:var(--warning);">ROAS ▼ 0.35</td></tr>
-          <tr><td style="padding:6px 8px 6px 0;font-family:inherit;">TikTok — spend → sales · ROAS</td><td style="padding:6px 8px;">6,593 SAR → 17 · 0.94</td><td style="padding:6px 8px;">6,364 SAR → 11 · 0.63</td><td style="padding:6px 0 6px 8px;color:var(--critical);">ROAS ▼ 0.31; 579 SAR per sale</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">MRR (paid now, at week end)</td><td style="padding:6px 8px;">265,015 SAR</td><td style="padding:6px 8px;">266,840 SAR</td><td style="padding:6px 0 6px 8px; color:var(--good);">▲ 1,825 SAR (+0.7%)</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">MRR (paid + in retry, at week end)</td><td style="padding:6px 8px;">293,617 SAR</td><td style="padding:6px 8px;">295,077 SAR</td><td style="padding:6px 0 6px 8px;">▲ 1,460 SAR (+0.5%)</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Active Subscribers (at week end)</td><td style="padding:6px 8px;">725 (803 incl. retry)</td><td style="padding:6px 8px;">730 (807 incl. retry)</td><td style="padding:6px 0 6px 8px; color:var(--good);">▲ 5 paid; ▲ 4 incl. retry</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Joined / left</td><td style="padding:6px 8px;">+79 / −46 (net +33)</td><td style="padding:6px 8px;">+47 / −46 (net +1)</td><td style="padding:6px 0 6px 8px; color:var(--critical);">32 fewer joiners, the same 46 leavers; net gain down from +33 to +1</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">New Sales</td><td style="padding:6px 8px;">79</td><td style="padding:6px 8px;">47</td><td style="padding:6px 0 6px 8px; color:var(--critical);">▼ 32 (−40.5%)</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Cash Collected</td><td style="padding:6px 8px;">82,855 SAR</td><td style="padding:6px 8px;">69,875 SAR</td><td style="padding:6px 0 6px 8px; color:var(--warning);">▼ 12,980 SAR (−15.7%)</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Refunds</td><td style="padding:6px 8px;">730 SAR (2)</td><td style="padding:6px 8px;">0 SAR</td><td style="padding:6px 0 6px 8px; color:var(--good);">▼ 2 refunds</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Ad Spend</td><td style="padding:6px 8px;">33,145 SAR</td><td style="padding:6px 8px;">17,180 SAR</td><td style="padding:6px 0 6px 8px;">▼ 15,965 SAR (−48.2%)</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Ad-traced sales*</td><td style="padding:6px 8px;">54</td><td style="padding:6px 8px;">25</td><td style="padding:6px 0 6px 8px; color:var(--critical);">▼ 29 (−53.7%)</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Cost per sale (ads)*</td><td style="padding:6px 8px;">614 SAR</td><td style="padding:6px 8px;">687 SAR</td><td style="padding:6px 0 6px 8px; color:var(--critical);">▲ 73 SAR (+11.9%)</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">CAC (blended)</td><td style="padding:6px 8px;">420 SAR</td><td style="padding:6px 8px;">366 SAR</td><td style="padding:6px 0 6px 8px; color:var(--good);">▼ 54 SAR (−12.9%)</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">ROAS (first-purchase / projected LTV)</td><td style="padding:6px 8px;">0.58 / 1.90</td><td style="padding:6px 8px;">0.53 / 1.70</td><td style="padding:6px 0 6px 8px; color:var(--critical);">▼ 9% / 11%; projected well below the 3.0 target</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Meta — spend → sales · ROAS*</td><td style="padding:6px 8px;">22,964 SAR → 41 · 0.64</td><td style="padding:6px 8px;">11,520 SAR → 18 · 0.57</td><td style="padding:6px 0 6px 8px; color:var(--critical);">640 SAR per sale (was 560); ROAS ▼ 0.07</td></tr>
+          <tr><td style="padding:6px 8px 6px 0;font-family:inherit;">TikTok — spend → sales · ROAS*</td><td style="padding:6px 8px;">10,181 SAR → 13 · 0.47</td><td style="padding:6px 8px;">5,660 SAR → 7 · 0.45</td><td style="padding:6px 0 6px 8px;">809 SAR per sale (was 783); roughly steady</td></tr>
         </tbody>
       </table>
-      <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;"><b style="color:var(--text-secondary);">Members held, but ads had their worst week.</b> 50 joined and 46 left, the first week since tracking began with more joining than leaving. Paid-now MRR still fell 2.7% because more members slipped into payment retry (140, up from 118); counting them, MRR was flat. On ads, spend rose 9% but ad-traced sales fell to 32, so cost per sale jumped 33% to 406 SAR and projected ROAS dropped to 2.9, below the 3.0 target for the first time. Both platforms fell; TikTok returned 0.63 per riyal. Cash collected was down 20%.</p>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;"><b style="color:var(--text-secondary);">Spend was roughly halved and new sales fell by four in ten, so blended CAC came down but ad-traced cost per sale went up.</b> New sales fell from 79 to 47 (Dec 7's 11 led the week; Dec 6's 3 was the weakest day), and cash collected fell 15.7% from 82,855 to 69,875 SAR, partly because Dec 1–3's heavy renewal days sit in the earlier week. Paying subscribers ended the week 5 higher at 730, but joiners fell to 47 against 46 leavers, so the net gain dropped to +1 from +33 (the dashboard counts joined/left and the end-of-week snapshot differently, so the two don't reconcile exactly). Ad spend fell 48% to 17,180 SAR while ad-traced sales fell 54% to 25, so cost per ad-traced sale rose to 687 SAR even as blended CAC fell to 366 (organic sales held up better than paid ones), and first-purchase ROAS slipped to 0.53 (projected 1.70, well below 3.0). Meta weakened: 18 sales at 640 SAR each (ROAS 0.57) against 560 the week before. TikTok was about level: 7 sales on 5,660 SAR, 809 SAR per sale and ROAS 0.45, against 783 and 0.47.</p>
     </div>
 
     <div class="two-col" style="margin-top:12px;">
       <div class="card">
         <h3 style="font-size:0.88rem;margin-bottom:10px;">Customer lifetime vs. the full program</h3>
-        <p style="font-size:0.82rem;color:var(--text-secondary);margin:0 0 10px;">Average projected lifetime is <b class="mono" style="color:var(--text-primary)">3.29 months</b>, against a <b>12-month</b> Tamkeen → Mind Power → Ezdhar program. Only <b>27%</b> complete on average — most upsell revenue is never reached. Refund rate 1.43% overall (1.39% so far in Oct, on 7 refunds).</p>
+        <p style="font-size:0.82rem;color:var(--text-secondary);margin:0 0 10px;">Average projected lifetime is <b class="mono" style="color:var(--text-primary)">3.23 months</b>, against a <b>12-month</b> Tamkeen → Mind Power → Ezdhar program. Only <b>27%</b> complete on average — most upsell revenue is never reached. Refund rate 1.36% overall (November: 8 refunds, 2,920 SAR; Dec 1–11: 2 refunds, 730 SAR).</p>
         <div style="height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;">
           <span style="display:block;height:100%;width:27%;background:var(--accent);border-radius:4px;"></span>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--text-muted);margin-top:4px;"><span>Month 1</span><span>Month 12</span></div>
       </div>
       <div class="card">
-        <h3 style="font-size:0.88rem;margin-bottom:10px;">Payment-failure churn — 13.0% of members, last 30 days</h3>
-        <div class="reason"><div class="r-label">Insufficient funds</div><div class="r-track"><div class="r-fill" style="width:69.4%"></div></div><div class="r-val">69.4%</div></div>
-        <div class="reason"><div class="r-label">Declined by issuer</div><div class="r-track"><div class="r-fill" style="width:14.6%"></div></div><div class="r-val">14.6%</div></div>
-        <div class="reason"><div class="r-label">Card doesn't support purchase (SCA)</div><div class="r-track"><div class="r-fill" style="width:8.6%;background:var(--warning)"></div></div><div class="r-val">8.6%</div></div>
-        <p style="font-size:0.74rem;color:var(--text-muted);margin:4px 0 0;">Share of the 391 people with a failed charge in the last 30 days (up from 363 on Oct 10). Retries win back 41.9% overall, but only 20.0% of SCA failures. 18% of new customers' <i>first</i> charges now fail (was 15%), and 22.2% of those are SCA. Retention's own month-to-date reading is 8.5% for Oct 1–18 (▲ 4.5 pts vs Sep 1–18).</p>
+        <h3 style="font-size:0.88rem;margin-bottom:10px;">Payment-failure churn — 14.0% of members in November</h3>
+        <div class="reason"><div class="r-label">Insufficient funds</div><div class="r-track"><div class="r-fill" style="width:66.9%"></div></div><div class="r-val">66.9%</div></div>
+        <div class="reason"><div class="r-label">Declined by issuer</div><div class="r-track"><div class="r-fill" style="width:16.9%"></div></div><div class="r-val">16.9%</div></div>
+        <div class="reason"><div class="r-label">Card doesn't support purchase (SCA)</div><div class="r-track"><div class="r-fill" style="width:8.9%;background:var(--warning)"></div></div><div class="r-val">8.9%</div></div>
+        <p style="font-size:0.74rem;color:var(--text-muted);margin:4px 0 0;">Share of the 282 people with a failed charge in the last 30 days (938 charge attempts; read Dec 12 after the sync). "Other" is next at 6.4% (20 people). Retries win back 39.6% overall (Oct 25–Nov 21, fully matured window: 120 of 303), but only 25.0% of SCA failures (4 of 16) and 5.9% of issuer declines (2 of 34). 12% of new customers' <i>first</i> charges fail (29 of 236 in the last 30 days; 8 of them on "doesn't support purchase" cards). Proper SaaS payment-failure churn: 14.0% for November (16.3% in October) and 5.1% so far in December (40 members, +58 still retrying, Dec 1–12 to date); the rolling 30 days to Dec 11 read 13.8%.</p>
         <p style="font-size:0.76rem;color:var(--warning);margin:8px 0 0;">"Card doesn't support purchase" is mostly Saudi cards on international rails — enabling <b>Mada</b> fixes most of this slice.</p>
       </div>
     </div>
 
+    <div class="card nov" style="margin-top:12px;">
+      <h3 style="font-size:0.88rem;margin-bottom:10px;"><span class="novtag">Nov final · Dec so far</span>Retention — November closed, December opening</h3>
+      <div class="tile-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
+        <div class="tile"><div class="t-label">November churn</div><div class="t-value">24.5%</div><div class="t-foot">▼ 5.2 pts vs October's 29.7% (Proper SaaS, monthly chart)</div></div>
+        <div class="tile"><div class="t-label">Payment-failure churn</div><div class="t-value">14.0%</div><div class="t-foot">November · ▼ 2.3 pts vs October (16.3%)</div></div>
+        <div class="tile"><div class="t-label">Chose to cancel</div><div class="t-value">10.5%</div><div class="t-foot">November · ▼ 2.8 pts vs October (13.3%)</div></div>
+        <div class="tile"><div class="t-label">Net growth</div><div class="t-value">−19</div><div class="t-foot">November: +180 joined · −199 left</div></div>
+        <div class="tile"><div class="t-label">December so far</div><div class="t-value">8.9%</div><div class="t-foot">Dec 1–12 to date: 70 of 786 left (40 payment failed, +58 retrying; 30 chose to cancel) · net +31 on Retention's count (+101 / −70) · ▼ 1.8 pts vs Nov 1–12</div></div>
+        <div class="tile"><div class="t-label">Refund rate</div><div class="t-value">1.0%</div><div class="t-foot">November: 8 refunds, 2,920 of ~285,220 SAR collected (1.36% all-time; Dec so far 0.60% on 2 refunds, 730 of 122,435 SAR)</div></div>
+      </div>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:10px 0 0;">Four-month completion (cohorts Sep 2025–Jul 2026): 33.1% (565 of 1,706); the biggest drop is at the 3rd payment (−26.6 pts), after −24.2 pts at the 2nd. Average lifetime 3.23 months, projected LTV 1,166 SAR, LTV:CAC 2.9 (Dec 12, on a 401 SAR last-30-day CAC, below the 3× bar). The cohort table now runs to October at M1: 65% of October joiners were still paying at the end of their first month, the best M1 of any cohort since May (55–61%).</p>
+    </div>
+
     <div class="card" style="margin-top:12px;">
       <h3 style="font-size:0.88rem;margin-bottom:4px;">New joiners vs. existing clients renewing</h3>
-      <p style="font-size:0.76rem;color:var(--text-muted);margin:0 0 10px;">September's and October's new-joiner revenue come from the Retention tab's cohort table (revenue collected from that signup month's members so far). September's figure is as of Oct 3, when it was still mostly first payments; October's can include no renewals yet. July and August are estimated: scaled from the Media Buying tab's ad-traced "first-purchase revenue" up to the full new-sales count, assuming organic signups pay a similar first amount to ad-traced ones.</p>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:0 0 10px;">September's, October's and November's new-joiner revenue come from the Retention tab's cohort table as first read (revenue collected from that signup month's members); November's is as read Dec 2 (82,095 SAR on Dec 12, now including early December renewals). July and August are estimated: scaled from the Media Buying tab's ad-traced "first-purchase revenue" up to the full new-sales count, assuming organic signups pay a similar first amount to ad-traced ones.</p>
       <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
         <thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);">
           <th style="padding:6px 8px 6px 0;">Month</th><th style="padding:6px 8px;">New joiners</th><th style="padding:6px 8px;">New-joiner revenue</th><th style="padding:6px 8px;">Renewal payments</th><th style="padding:6px 8px;">Renewal revenue</th><th style="padding:6px 0 6px 8px;">Total collected</th>
@@ -444,34 +838,124 @@
           <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Jul 2026</td><td style="padding:6px 8px;">239</td><td style="padding:6px 8px;">~87,300 SAR <span style="font-family:inherit;color:var(--text-muted);">(est.)</span></td><td style="padding:6px 8px;">441</td><td style="padding:6px 8px;">~161,200 SAR <span style="font-family:inherit;color:var(--text-muted);">(est.)</span></td><td style="padding:6px 0 6px 8px;">248,452 SAR</td></tr>
           <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Aug 2026</td><td style="padding:6px 8px;">419</td><td style="padding:6px 8px;">~151,300 SAR <span style="font-family:inherit;color:var(--text-muted);">(est.)</span></td><td style="padding:6px 8px;">501</td><td style="padding:6px 8px;">~181,200 SAR <span style="font-family:inherit;color:var(--text-muted);">(est.)</span></td><td style="padding:6px 0 6px 8px;">332,534 SAR</td></tr>
           <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Sep 2026</td><td style="padding:6px 8px;">238</td><td style="padding:6px 8px;color:var(--text-primary);">98,430 SAR <span style="font-family:inherit;color:var(--good);">(cohort table)</span></td><td style="padding:6px 8px;">~649</td><td style="padding:6px 8px;">~229,900 SAR <span style="font-family:inherit;color:var(--text-muted);">(derived: total − new)</span></td><td style="padding:6px 0 6px 8px;">328,327 SAR</td></tr>
-          <tr><td style="padding:6px 8px 6px 0;font-family:inherit;">Oct 2026 (1–18, to date)</td><td style="padding:6px 8px;">117</td><td style="padding:6px 8px;color:var(--text-primary);">43,435 SAR <span style="font-family:inherit;color:var(--good);">(cohort table)</span></td><td style="padding:6px 8px;">~375</td><td style="padding:6px 8px;">~137,600 SAR <span style="font-family:inherit;color:var(--text-muted);">(derived)</span></td><td style="padding:6px 0 6px 8px;">181,037 SAR</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Oct 2026</td><td style="padding:6px 8px;">193</td><td style="padding:6px 8px;color:var(--text-primary);">73,730 SAR <span style="font-family:inherit;color:var(--good);">(cohort table)</span></td><td style="padding:6px 8px;">~593</td><td style="padding:6px 8px;">~213,300 SAR <span style="font-family:inherit;color:var(--text-muted);">(derived)</span></td><td style="padding:6px 0 6px 8px;">287,019 SAR</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Nov 2026 (final)</td><td style="padding:6px 8px;">180</td><td style="padding:6px 8px;color:var(--text-primary);">71,875 SAR <span style="font-family:inherit;color:var(--good);">(cohort table, Dec 2)</span></td><td style="padding:6px 8px;">~594</td><td style="padding:6px 8px;">~210,400 SAR <span style="font-family:inherit;color:var(--text-muted);">(derived)</span></td><td style="padding:6px 0 6px 8px;">282,300 SAR</td></tr>
+          <tr class="nov"><td style="padding:6px 8px 6px 0;font-family:inherit;"><span class="novtag">Dec 1–11</span></td><td style="padding:6px 8px;">98</td><td style="padding:6px 8px;color:var(--text-primary);">44,895 SAR <span style="font-family:inherit;color:var(--good);">(cohort table, to Dec 12)</span></td><td style="padding:6px 8px;">~221</td><td style="padding:6px 8px;">~71,300 SAR <span style="font-family:inherit;color:var(--text-muted);">(derived)</span></td><td style="padding:6px 0 6px 8px;">116,230 SAR <span style="font-family:inherit;color:var(--text-muted);">(month to date)</span></td></tr>
         </tbody>
       </table>
-      <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;">Renewal payment counts = total payments in the period minus new sales (assumes ~1 payment per new joiner in their join month). Existing clients renewing are consistently the larger revenue line — roughly 60–70% of cash collected each month comes from people who already joined, not from that month's new signups.</p>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;">Renewal payment counts = total payments in the period minus new sales (assumes ~1 payment per new joiner in their join month). Existing clients renewing are consistently the larger revenue line — roughly 55–75% of cash collected each month comes from people who already joined, not from that month's new signups. December's new-joiner revenue comes from the cohort table, which includes Dec 12's first hours (101 joiners), so its renewal revenue is slightly understated.</p>
     </div>
 
   </section>
 
   <section id="marketing">
     <div class="section-head">
-      <div><span class="eyebrow">Marketing tab · refreshed Oct 18 to real calendar months</span><h2>Sales &amp; marketing — month over month</h2></div>
-      <div class="section-note">Jul → Aug was the growth month across the board; September closed well below it, and TikTok's ROAS stayed below breakeven. October is 18 days in.</div>
+      <div><span class="eyebrow">Marketing tab · real calendar months</span><h2>Sales &amp; marketing — month over month</h2></div>
+      <div class="section-note">November closed at 180 new orders against a 300 goal. Jul → Aug was the growth month across the board; September through November closed well below it. December has eleven full days so far (98 orders).</div>
     </div>
-    <div class="card">
+    <h3 style="font-size:0.95rem;margin:22px 0 4px;">1 · The goal</h3>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin:0 0 10px;">How November closed against 300 new orders, and what December's spend could buy</p>
+    <div class="card nov" style="margin-bottom:12px;">
+      <h3 style="font-size:0.95rem;margin-bottom:4px;"><span class="novtag">Nov closed · Dec plan</span>From the 300-order goal to December</h3>
+      <p style="font-size:0.8rem;color:var(--text-secondary);margin:0 0 10px;">November closed at <b>180 new sales</b>, 60% of 300, on 68,327 SAR of ad spend (380 SAR per new sale). December's first eleven days ran above it: 98 orders in Dec 1–11 (8.9 a day) on 40,778 SAR (416 SAR per new sale). December has no goal recorded on this page yet. The table below shows what each spend level buys over the 20 days left (Dec 12–31), and what 300 would need if that goal is set again. Organic is about 18% of sales so far in December, roughly 1.6 a day.</p>
+      <div class="tile-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px;">
+        <div class="tile"><div class="t-label">November final</div><div class="t-value">180</div><div class="t-foot">84% paid / 16% organic · 120 short of 300</div></div>
+        <div class="tile"><div class="t-label">December so far</div><div class="t-value">98</div><div class="t-foot">Dec 1–11 (full) · Dec 12 is partial and left out</div></div>
+        <div class="tile flag"><div class="t-label">Needed for 300 in December</div><div class="t-value">10.1<span style="font-size:0.8rem;color:var(--text-muted)"> / day</span></div><div class="t-foot">202 more in 20 days · Dec 1–11 ran 8.9 a day, Dec 5–11 6.7</div></div>
+        <div class="tile flag"><div class="t-label">Spend that would take</div><div class="t-value">~4,050 <span style="font-size:0.8rem;color:var(--text-muted)">SAR/day</span></div><div class="t-foot">at 401 SAR per new sale · ~122k for the month incl. Dec 1–11's 40,778, well above August's 88,426</div></div>
+      </div>
+      <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin:0 0 6px;">What spend gets us (recomputed Dec 12 after the sync at the last-30-day blended cost of 401 SAR per new sale, held constant)</div>
       <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
-        <thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);">
-          <th style="padding:6px 8px 6px 0;">Metric</th><th style="padding:6px 8px;">Jul 2026</th><th style="padding:6px 8px;">Aug 2026</th><th style="padding:6px 8px;">Sep 2026</th><th style="padding:6px 0 6px 8px;">Oct 1–18</th>
-        </tr></thead>
+        <thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);"><th style="padding:6px 8px;">Scenario (Dec 12–31, 20 days)</th><th style="padding:6px 8px;">Spend a day</th><th style="padding:6px 8px;">Spend Dec 12–31</th><th style="padding:6px 8px;">New sales Dec 12–31</th><th style="padding:6px 8px;">December total</th></tr></thead>
         <tbody style="font-family:'IBM Plex Mono',monospace;">
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Ad spend</td><td style="padding:6px 8px;">46,378 SAR</td><td style="padding:6px 8px;">88,426 SAR</td><td style="padding:6px 8px;">64,474 SAR</td><td style="padding:6px 0 6px 8px;color:var(--text-muted);">30,004 SAR</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Leads (ad-traced)</td><td style="padding:6px 8px;">1,053</td><td style="padding:6px 8px;">3,077</td><td style="padding:6px 8px;">1,107</td><td style="padding:6px 0 6px 8px;color:var(--text-muted);">463</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Cost per lead</td><td style="padding:6px 8px;">44 SAR</td><td style="padding:6px 8px;">29 SAR</td><td style="padding:6px 8px;">58 SAR</td><td style="padding:6px 0 6px 8px;color:var(--text-muted);">65 SAR</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Sales (ad-traced)</td><td style="padding:6px 8px;">175</td><td style="padding:6px 8px;">342</td><td style="padding:6px 8px;">179</td><td style="padding:6px 0 6px 8px;color:var(--text-muted);">82</td></tr>
-          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px 6px 0;font-family:inherit;">Cost per sale</td><td style="padding:6px 8px;">265 SAR</td><td style="padding:6px 8px;">259 SAR</td><td style="padding:6px 8px;color:var(--critical);">360 SAR</td><td style="padding:6px 0 6px 8px;color:var(--text-muted);">366 SAR</td></tr>
-          <tr><td style="padding:6px 8px 6px 0;font-family:inherit;">ROAS (first-purchase / projected LTV)</td><td style="padding:6px 8px;">1.4 / 5.4</td><td style="padding:6px 8px;">1.4 / 5.6</td><td style="padding:6px 8px;color:var(--critical);">1.0 / 3.3</td><td style="padding:6px 0 6px 8px;color:var(--text-muted);">1.0 / 3.2</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">November's run rate (68,327 ÷ 30)</td><td style="padding:6px 8px;">2,278 SAR</td><td style="padding:6px 8px;">~45,600 SAR</td><td style="padding:6px 8px;">~114</td><td style="padding:6px 8px;">~212</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">+50% on November</td><td style="padding:6px 8px;">3,416 SAR</td><td style="padding:6px 8px;">~68,300 SAR</td><td style="padding:6px 8px;">~170</td><td style="padding:6px 8px;">~268</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Last 7 days' pace (17,180 ÷ 7)</td><td style="padding:6px 8px;">2,454 SAR</td><td style="padding:6px 8px;">~49,100 SAR</td><td style="padding:6px 8px;">~122</td><td style="padding:6px 8px;">~220</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Dec 1–11's run rate (40,778 ÷ 11)</td><td style="padding:6px 8px;">3,707 SAR</td><td style="padding:6px 8px;">~74,100 SAR</td><td style="padding:6px 8px;">~185</td><td style="padding:6px 8px;">~283</td></tr>
+<tr><td style="padding:6px 8px;font-family:inherit;"><b>If the goal is 300 again</b></td><td style="padding:6px 8px;"><b>~4,050 SAR (1.78×)</b></td><td style="padding:6px 8px;"><b>~81,000 SAR</b></td><td style="padding:6px 8px;"><b>202</b></td><td style="padding:6px 8px;"><b>300</b></td></tr>
         </tbody>
       </table>
-      <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;">September closed with cost per sale up 39% on August and projected-LTV ROAS down from 5.6 to 3.3, just above the 3.0 target. Part of that drop is the dashboard's lower LTV (now 1,183 SAR). October so far is tracking September (1.0 / 3.2, cost per sale 366 SAR on 82 sales), and the latest week dipped to 2.9 projected, below target.</p>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:8px 0 12px;">This is the best case: it assumes cost per sale stays at 401 SAR as spend rises, and blended CAC has risen every month since August (211 → 271 → 274 → 380), with December so far at 416. The latest week shows how loosely sales track spend: spend fell 48% and ad-traced sales fell 54% (Dec 5–11: 687 SAR per ad-traced sale), while blended CAC fell to 366 because organic sales held up. First-purchase ROAS is 0.63 for November and 0.55 for Dec 1–11 (each riyal returns about 0.55–0.6 in the first month), and projected-lifetime ROAS 1.98 and 1.77 against the 3.0 target, so extra spend is paid back through renewals, not in month one.</p>
+      <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin:0 0 6px;">Levers beyond ad spend (estimates, not forecasts)</div>
+      <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
+        <thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);"><th style="padding:6px 8px;">Lever</th><th style="padding:6px 8px;">Basis (from the dashboard)</th><th style="padding:6px 8px;">Est. extra orders in December</th></tr></thead>
+        <tbody style="font-family:'IBM Plex Mono',monospace;">
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Scale Meta + TikTok spend</td><td style="padding:6px 8px;">Every +1,000 SAR at 401 SAR per sale ≈ +2.5 orders (assumes efficiency holds, which it hasn't)</td><td style="padding:6px 8px;">the main lever; ~1.8× November's daily spend reaches 300</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Fix failed first charges (Mada)</td><td style="padding:6px 8px;">29 of 236 first charges failed in the last 30 days (12%), 8 of them on cards that don't support the purchase</td><td style="padding:6px 8px;">~10 over the rest of December if half are recovered</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Finish more checkouts</td><td style="padding:6px 8px;">13 first-time customers never completed checkout in the last 30 days (5.5% lost)</td><td style="padding:6px 8px;">~3 if a third are won back</td></tr>
+<tr><td style="padding:6px 8px;font-family:inherit;">Written replies to DM leads</td><td style="padding:6px 8px;">In December so far leads who got something written back bought at 4.2% vs 5.0% for all leads, so no lift is showing yet (November: 3.4% vs 2.0%); ~29 new DM leads a day, with written messages at 28% of what's sent</td><td style="padding:6px 8px;">none on December's data; up to ~6 at November's gap (upper bound)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:8px 0 0;">Non-ad levers could add roughly 10–20 orders over the rest of December at best, so they matter over a full month, but reaching 300 still depends mainly on ad volume and on ads converting better.</p>
+    </div>
+    <div class="card" style="margin-top:12px;">
+      <h3 style="font-size:0.88rem;margin-bottom:4px;">Reading the cost numbers</h3>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:0 0 8px;">The dashboard shows several "cost" figures and they are not the same measure. All use ad spend including platform fees (Meta + TikTok); they differ in the denominator and the date window.</p>
+      <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
+        <thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);"><th style="padding:6px 8px;">Measure</th><th style="padding:6px 8px;">Formula</th><th style="padding:6px 8px;">November final</th><th style="padding:6px 8px;">Why it differs</th></tr></thead>
+        <tbody style="font-family:'IBM Plex Mono',monospace;">
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">CAC (blended)</td><td style="padding:6px 8px;">Ad spend ÷ <b>all</b> new subscribers, organic included</td><td style="padding:6px 8px;">380 SAR (68,327 ÷ 180)</td><td style="padding:6px 8px;">401 SAR over the last 30 days (Retention tab, Dec 12); 399 SAR over the last 14 days, Nov 28–Dec 11 (Marketing tab); 416 SAR for Dec 1–11. Same formula, different windows.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Cost per sale</td><td style="padding:6px 8px;">Ad spend ÷ sales <b>credited to Meta/TikTok</b> by GHL lead source</td><td style="padding:6px 8px;">589 SAR (68,327 ÷ 116)</td><td style="padding:6px 8px;">Higher than CAC because 61 of the 180 sales name no ad platform (29 carry no ad signal at all). The true figure sits between 386 and 589 SAR.</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Cost per lead</td><td style="padding:6px 8px;">Ad spend ÷ new contacts traced to an ad</td><td style="padding:6px 8px;">49 SAR (68,327 ÷ 1,396)</td><td style="padding:6px 8px;">A floor on leads: 41.9% of new contacts (1,008) have no source, so the real cost per lead is lower. The GHL Contacts sync succeeded on every run in the last 7 days (6 / 0), so lead counts should be current.</td></tr>
+<tr><td style="padding:6px 8px;font-family:inherit;">Paid vs. organic split</td><td style="padding:6px 8px;">Overview's New Sales card: checkout carried ad tracking</td><td style="padding:6px 8px;">84% / 16% of 180</td><td style="padding:6px 8px;">Counts more sales as paid (about 151) than the lead-source credit does (116). Two attribution methods on one dashboard.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="font-size:0.95rem;margin:22px 0 4px;">2 · Channels</h3>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin:0 0 10px;">Meta vs. TikTok in the latest windows</p>
+    <div class="card" style="margin-top:12px;">
+      <h3 style="font-size:0.88rem;margin-bottom:4px;">Channel detail — Meta vs. TikTok</h3>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:0 0 10px;">Credited by lead source; spend includes platform fees. "Leads→sales" is sales divided by traced leads, not a true conversion rate: TikTok sales often skip lead capture, so its ratio is overstated.</p>
+      <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
+        <thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);"><th style="padding:6px 8px;">Window · platform</th><th style="padding:6px 8px;">Spend</th><th style="padding:6px 8px;">Leads</th><th style="padding:6px 8px;">Sales</th><th style="padding:6px 8px;">Cost / lead</th><th style="padding:6px 8px;">Cost / sale</th><th style="padding:6px 8px;">Leads→sales</th><th style="padding:6px 8px;">ROAS (1st)</th></tr></thead>
+        <tbody style="font-family:'IBM Plex Mono',monospace;">
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">November · Meta</td><td style="padding:6px 8px;">43,780</td><td style="padding:6px 8px;">1,048</td><td style="padding:6px 8px;">78</td><td style="padding:6px 8px;">42</td><td style="padding:6px 8px;">561</td><td style="padding:6px 8px;">7.4%</td><td style="padding:6px 8px;">0.66</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">November · TikTok</td><td style="padding:6px 8px;">24,547</td><td style="padding:6px 8px;">348</td><td style="padding:6px 8px;">38</td><td style="padding:6px 8px;">71</td><td style="padding:6px 8px;">646</td><td style="padding:6px 8px;">10.9%</td><td style="padding:6px 8px;">0.57</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Last 14 days (Nov 28–Dec 11) · Meta</td><td style="padding:6px 8px;">34,484</td><td style="padding:6px 8px;">319</td><td style="padding:6px 8px;">59</td><td style="padding:6px 8px;">108</td><td style="padding:6px 8px;">584</td><td style="padding:6px 8px;">18.5%</td><td style="padding:6px 8px;">0.61</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Last 14 days (Nov 28–Dec 11) · TikTok</td><td style="padding:6px 8px;">15,841</td><td style="padding:6px 8px;">204</td><td style="padding:6px 8px;">20</td><td style="padding:6px 8px;">78</td><td style="padding:6px 8px;">792</td><td style="padding:6px 8px;">9.8%</td><td style="padding:6px 8px;">0.46</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Dec 1–11 · Meta</td><td style="padding:6px 8px;">27,133</td><td style="padding:6px 8px;">251</td><td style="padding:6px 8px;">47</td><td style="padding:6px 8px;">108</td><td style="padding:6px 8px;">577</td><td style="padding:6px 8px;">18.7%</td><td style="padding:6px 8px;">0.62</td></tr>
+<tr><td style="padding:6px 8px;font-family:inherit;">Dec 1–11 · TikTok</td><td style="padding:6px 8px;">13,645</td><td style="padding:6px 8px;">171</td><td style="padding:6px 8px;">15</td><td style="padding:6px 8px;">80</td><td style="padding:6px 8px;">910</td><td style="padding:6px 8px;">8.8%</td><td style="padding:6px 8px;">0.40</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:8px 0 0;">Meta's spend is complete again (its sync recovered on Dec 10 and backfilled Dec 3–9), so the Meta rows can be read at face value. Over November Meta stayed ahead: 561 vs TikTok's 646 SAR per sale (ROAS 0.66 vs 0.57). In December Meta has run about 580 SAR per sale (577 in Dec 1–11, 584 over the last 14 days, ROAS about 0.6) and 640 in Dec 5–11, while TikTok has stayed weaker: 792 SAR per sale over the last 14 days (ROAS 0.46), 910 in Dec 1–11 (15 sales on 13,645 SAR, ROAS 0.40) and 809 in Dec 5–11 (7 sales), after 783 in Nov 28–Dec 4. TikTok's daily spend ran about 1,950–2,300 SAR on Dec 2–4, then 490–830 on Dec 5–9; Meta's fell from about 3,400–4,200 on Dec 3–4 to 1,100–1,800. In Dec 1–11 TikTok leads cost less than Meta's (80 vs 108 SAR) but turn into sales far less often (8.8% vs 18.7% leads→sales). All rows are full days.</p>
+    </div>
+    <div class="card nov" style="margin-top:12px;">
+      <h3 style="font-size:0.88rem;margin-bottom:4px;"><span class="novtag">Sep · Oct · Nov</span>Meta vs. TikTok, month by month</h3>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:0 0 10px;">Credited by GHL lead source, spend incl. platform fees. September and October re-read from the dashboard on Nov 8 on the same definitions; November is final, re-read Dec 11 and unchanged (credited November sales: 116 of 180).</p>
+      <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
+        <thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);"><th style="padding:6px 8px;">Platform · month</th><th style="padding:6px 8px;">Spend</th><th style="padding:6px 8px;">Share of spend</th><th style="padding:6px 8px;">Leads</th><th style="padding:6px 8px;">Sales</th><th style="padding:6px 8px;">Share of sales</th><th style="padding:6px 8px;">Cost / lead</th><th style="padding:6px 8px;">Cost / sale</th><th style="padding:6px 8px;">ROAS (1st purchase)</th></tr></thead>
+        <tbody style="font-family:'IBM Plex Mono',monospace;">
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Meta · Sep</td><td style="padding:6px 8px;">28,312</td><td style="padding:6px 8px;">44%</td><td style="padding:6px 8px;">484</td><td style="padding:6px 8px;">92</td><td style="padding:6px 8px;">52%</td><td style="padding:6px 8px;">58</td><td style="padding:6px 8px;">308</td><td style="padding:6px 8px;">1.17</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Meta · Oct</td><td style="padding:6px 8px;">29,224</td><td style="padding:6px 8px;">55%</td><td style="padding:6px 8px;">1,058</td><td style="padding:6px 8px;">80</td><td style="padding:6px 8px;">58%</td><td style="padding:6px 8px;">28</td><td style="padding:6px 8px;">365</td><td style="padding:6px 8px;">1.00</td></tr>
+<tr style="border-bottom:1px solid var(--border);background:var(--accent-soft);"><td style="padding:6px 8px;font-family:inherit;">Meta · Nov</td><td style="padding:6px 8px;">43,780</td><td style="padding:6px 8px;">64%</td><td style="padding:6px 8px;">1,048</td><td style="padding:6px 8px;">78</td><td style="padding:6px 8px;">67%</td><td style="padding:6px 8px;">42</td><td style="padding:6px 8px;">561</td><td style="padding:6px 8px;">0.66</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">TikTok · Sep</td><td style="padding:6px 8px;">36,162</td><td style="padding:6px 8px;">56%</td><td style="padding:6px 8px;">624</td><td style="padding:6px 8px;">85</td><td style="padding:6px 8px;">48%</td><td style="padding:6px 8px;">58</td><td style="padding:6px 8px;">425</td><td style="padding:6px 8px;">0.93</td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">TikTok · Oct</td><td style="padding:6px 8px;">23,575</td><td style="padding:6px 8px;">45%</td><td style="padding:6px 8px;">365</td><td style="padding:6px 8px;">59</td><td style="padding:6px 8px;">42%</td><td style="padding:6px 8px;">65</td><td style="padding:6px 8px;">400</td><td style="padding:6px 8px;">0.91</td></tr>
+<tr><td style="padding:6px 8px;font-family:inherit;">TikTok · Nov</td><td style="padding:6px 8px;">24,547</td><td style="padding:6px 8px;">36%</td><td style="padding:6px 8px;">348</td><td style="padding:6px 8px;">38</td><td style="padding:6px 8px;">33%</td><td style="padding:6px 8px;">71</td><td style="padding:6px 8px;">646</td><td style="padding:6px 8px;">0.57</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.78rem;color:var(--text-secondary);margin:10px 0 0;"><b>Both channels got worse month over month, and November was the weakest month for both.</b> Meta's ROAS fell every month (1.17 → 1.00 → 0.66) and its cost per sale rose by about 82% (308 → 561 SAR). TikTok held up better through October and fell in November (0.93 → 0.91 → 0.57; 425 → 400 → 646 SAR), with its share of spend cut from 56% to 36%. Meta was the cheaper channel in November as a whole. In December TikTok has run 792 SAR per sale over the last 14 days and 910 in Dec 1–11, while Meta has run about 580 (577 in Dec 1–11). The bigger problem is that both are well below break-even in month one. (Month rows as re-read Dec 11.)</p>
+    </div>
+    <h3 style="font-size:0.95rem;margin:22px 0 4px;">3 · Trend</h3>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin:0 0 10px;">How efficiency has moved month over month</p>
+    <div class="card" style="margin-top:12px;">
+      <h3 style="font-size:0.88rem;margin-bottom:4px;">Efficiency by month</h3>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:0 0 10px;">Sep and Oct re-read from the dashboard on Nov 8; November is final, re-read Dec 11 (unchanged). *Jul and Aug are as read on Nov 1 (not re-read), so they may have drifted slightly; their projected ROAS used an older LTV and is left out. The dashboard's own definitions are used throughout.</p>
+      <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
+        <thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);"><th style="padding:6px 8px;">Metric</th><th style="padding:6px 8px;">Jul*</th><th style="padding:6px 8px;">Aug*</th><th style="padding:6px 8px;">Sep</th><th style="padding:6px 8px;">Oct</th><th style="padding:6px 8px;">Nov</th></tr></thead>
+        <tbody style="font-family:'IBM Plex Mono',monospace;">
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Ad spend (SAR)</td><td style="padding:6px 8px;">46,378</td><td style="padding:6px 8px;">88,426</td><td style="padding:6px 8px;">64,474</td><td style="padding:6px 8px;">52,800</td><td style="padding:6px 8px;"><b>68,327</b></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">New sales (all, Overview)</td><td style="padding:6px 8px;">239</td><td style="padding:6px 8px;">418</td><td style="padding:6px 8px;">238</td><td style="padding:6px 8px;">193</td><td style="padding:6px 8px;"><b>180</b></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Sales credited to ads</td><td style="padding:6px 8px;">175</td><td style="padding:6px 8px;">342</td><td style="padding:6px 8px;">177</td><td style="padding:6px 8px;">139</td><td style="padding:6px 8px;"><b>116</b></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Leads traced to ads</td><td style="padding:6px 8px;">1,053</td><td style="padding:6px 8px;">3,077</td><td style="padding:6px 8px;">1,108</td><td style="padding:6px 8px;">1,423</td><td style="padding:6px 8px;"><b>1,396</b></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Cost per lead</td><td style="padding:6px 8px;">44</td><td style="padding:6px 8px;">29</td><td style="padding:6px 8px;">58</td><td style="padding:6px 8px;">37</td><td style="padding:6px 8px;"><b>49</b></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Cost per credited sale</td><td style="padding:6px 8px;">265</td><td style="padding:6px 8px;">259</td><td style="padding:6px 8px;">364</td><td style="padding:6px 8px;">380</td><td style="padding:6px 8px;"><b>589</b></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Estimated cost per sale (if every untraced sale was an ad sale)</td><td style="padding:6px 8px;">—</td><td style="padding:6px 8px;">—</td><td style="padding:6px 8px;">276</td><td style="padding:6px 8px;">278</td><td style="padding:6px 8px;"><b>386</b></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">CAC (blended, all new sales)</td><td style="padding:6px 8px;">194</td><td style="padding:6px 8px;">211</td><td style="padding:6px 8px;">271</td><td style="padding:6px 8px;">274</td><td style="padding:6px 8px;"><b>380</b></td></tr>
+<tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">ROAS, first purchase</td><td style="padding:6px 8px;">1.4</td><td style="padding:6px 8px;">1.4</td><td style="padding:6px 8px;">1.04</td><td style="padding:6px 8px;">0.96</td><td style="padding:6px 8px;"><b>0.63</b></td></tr>
+<tr><td style="padding:6px 8px;font-family:inherit;">ROAS, projected lifetime (LTV 1,174 for Sep–Oct; 1,165 for Nov)</td><td style="padding:6px 8px;">—</td><td style="padding:6px 8px;">—</td><td style="padding:6px 8px;">3.21</td><td style="padding:6px 8px;">3.08</td><td style="padding:6px 8px;"><b>1.98</b></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.78rem;color:var(--text-secondary);margin:10px 0 0;">Cost per credited sale has risen every month since August (259 → 364 → 380 → 589 SAR, up 127%), and blended CAC from 211 to 380 SAR (up 80%). Projected ROAS went 3.21 → 3.08 → 1.98, well below the 3.0 target. November closed with its best week (CAC 350 SAR in Nov 25–Dec 1, 359 in Nov 26–Dec 2), but the month as a whole kept the three-month direction. December so far is worse again: 416 SAR blended CAC and 658 SAR per ad-traced sale for Dec 1–11, and projected ROAS 1.77.</p>
     </div>
     <div class="card" style="margin-top:12px;">
       <h3 style="font-size:0.88rem;margin-bottom:4px;">New sales: paid ads vs. organic</h3>
@@ -506,143 +990,331 @@
           <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;width:150px;flex:none;text-align:right;white-space:nowrap;"><b>238</b> = 214 + 24 <span style="color:var(--text-muted);">(10%)</span></div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <div style="font-size:0.76rem;width:96px;flex:none;color:var(--text-secondary);">Oct 1–17</div>
+          <div style="font-size:0.76rem;width:96px;flex:none;color:var(--text-secondary);">Oct 1–31</div>
           <div style="flex:1;display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--surface-2);">
-            <div style="width:23.2%;background:var(--seq-3);"></div><div style="width:4.5%;background:var(--good);"></div>
+            <div style="width:38.8%;background:var(--seq-3);"></div><div style="width:7.4%;background:var(--good);"></div>
           </div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;width:150px;flex:none;text-align:right;white-space:nowrap;"><b>116</b> = 97 + 19 <span style="color:var(--text-muted);">(16%)</span></div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;width:150px;flex:none;text-align:right;white-space:nowrap;"><b>193</b> ≈ 162 + 31 <span style="color:var(--text-muted);">(16%)</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;background:var(--accent-soft);border-radius:6px;padding:2px 4px;">
+          <div style="font-size:0.76rem;width:96px;flex:none;color:var(--text-secondary);"><span class="novtag">Nov final</span></div>
+          <div style="flex:1;display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--surface-2);">
+            <div style="width:36.1%;background:var(--seq-3);"></div><div style="width:6.9%;background:var(--good);"></div>
+          </div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;width:150px;flex:none;text-align:right;white-space:nowrap;"><b>180</b> ≈ 151 + 29 <span style="color:var(--text-muted);">(16%)</span></div>
         </div>
         </div>
         <div>
           <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:8px;">Last four weeks</div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <div style="font-size:0.76rem;width:96px;flex:none;color:var(--text-secondary);">Sep 20–26</div>
+          <div style="font-size:0.76rem;width:96px;flex:none;color:var(--text-secondary);">Nov 8–14</div>
           <div style="flex:1;display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--surface-2);">
-            <div style="width:70.0%;background:var(--seq-3);"></div><div style="width:8.0%;background:var(--good);"></div>
+            <div style="width:38.4%;background:var(--seq-3);"></div><div style="width:4.8%;background:var(--good);"></div>
           </div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;width:150px;flex:none;text-align:right;white-space:nowrap;"><b>39</b> = 35 + 4 <span style="color:var(--text-muted);">(10%)</span></div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;width:150px;flex:none;text-align:right;white-space:nowrap;"><b>36</b> ≈ 32 + 4 <span style="color:var(--text-muted);">(11%)</span></div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <div style="font-size:0.76rem;width:96px;flex:none;color:var(--text-secondary);">Sep 27–Oct 3</div>
+          <div style="font-size:0.76rem;width:96px;flex:none;color:var(--text-secondary);">Nov 15–21</div>
           <div style="flex:1;display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--surface-2);">
-            <div style="width:78.0%;background:var(--seq-3);"></div><div style="width:14.0%;background:var(--good);"></div>
+            <div style="width:40.8%;background:var(--seq-3);"></div><div style="width:4.8%;background:var(--good);"></div>
           </div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;width:150px;flex:none;text-align:right;white-space:nowrap;"><b>46</b> = 39 + 7 <span style="color:var(--text-muted);">(15%)</span></div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;width:150px;flex:none;text-align:right;white-space:nowrap;"><b>38</b> = 34 + 4 <span style="color:var(--text-muted);">(11%)</span></div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <div style="font-size:0.76rem;width:96px;flex:none;color:var(--text-secondary);">Oct 4–10</div>
+          <div style="font-size:0.76rem;width:96px;flex:none;color:var(--text-secondary);">Nov 22–28</div>
           <div style="flex:1;display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--surface-2);">
-            <div style="width:90.0%;background:var(--seq-3);"></div><div style="width:10.0%;background:var(--good);"></div>
+            <div style="width:51.6%;background:var(--seq-3);"></div><div style="width:9.6%;background:var(--good);"></div>
           </div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;width:150px;flex:none;text-align:right;white-space:nowrap;"><b>50</b> = 45 + 5 <span style="color:var(--text-muted);">(10%)</span></div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;width:150px;flex:none;text-align:right;white-space:nowrap;"><b>51</b> = 43 + 8 <span style="color:var(--text-muted);">(16%)</span></div>
         </div>
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-          <div style="font-size:0.76rem;width:96px;flex:none;color:var(--text-secondary);">Oct 11–17</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px; background:var(--accent-soft);border-radius:6px;padding:2px 4px;">
+          <div style="font-size:0.76rem;width:96px;flex:none;color:var(--text-secondary);"><span class="novtag">Nov 29–Dec 5</span></div>
           <div style="flex:1;display:flex;height:16px;border-radius:4px;overflow:hidden;background:var(--surface-2);">
-            <div style="width:80.0%;background:var(--seq-3);"></div><div style="width:20.0%;background:var(--good);"></div>
+            <div style="width:78.0%;background:var(--seq-3);"></div><div style="width:20.4%;background:var(--good);"></div>
           </div>
-          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;width:150px;flex:none;text-align:right;white-space:nowrap;"><b>50</b> = 40 + 10 <span style="color:var(--text-muted);">(20%)</span></div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.74rem;width:150px;flex:none;text-align:right;white-space:nowrap;"><b>82</b> = 65 + 17 <span style="color:var(--text-muted);">(21%)</span></div>
         </div>
         </div>
       </div>
-      <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;"><b style="color:var(--text-secondary);">Nearly all of the drop since August is paid.</b> Paid sales fell from 391 in August to 214 in September (−177), while organic barely moved (27 → 24). Organic is now the steadier line: 19 in Oct 1–17 is on pace for about 35 this month, the most of any month shown, and its share has climbed from 6.5% in August to 16%, reaching 20% last week. Ad spend per paid sale rose from about 226 SAR in August (88,426 ÷ 391) to about 301 SAR in September (64,474 ÷ 214), so ads are buying fewer sales per riyal, not just fewer sales.</p>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;"><b style="color:var(--text-secondary);">Nearly all of the drop since August is paid.</b> Paid sales fell from 391 in August to 214 in September (−177), while organic barely moved (27 → 24). Organic is the steadier line, but it has cooled: about 31 in October (derived from the 84/16 split) and its share is 16% (up from 6.5% in August), after reaching 20% in Oct 11–17 and easing to 13% in Oct 18–24. October and Oct 18–24 counts marked ≈ are derived from the dashboard's rounded paid/organic split (84% paid for October, 87% for Oct 18–24). Ad spend per paid sale rose from about 226 SAR in August (88,426 ÷ 391) to about 301 SAR in September (64,474 ÷ 214) and roughly 326 SAR in October (52,800 ÷ ≈162), so ads are buying fewer sales per riyal, not just fewer sales. <b style="color:var(--text-secondary);">November's "organic flip" was a tracking gap, now corrected:</b> after the GHL sync recovered on Nov 18 the dashboard re-attributed the month, and Nov 8–14 now reads 32 paid / 4 organic (89% paid, unchanged on the re-reads through Nov 29; it showed 14 / 22 on Nov 16). Paid sales rose from 25 in Nov 1–7 to 32 in Nov 8–14 as ad spend doubled, held at 34 in Nov 15–21 (89% paid, 4 organic) and rose to 43 in Nov 22–28 (84% paid, 8 organic; Nov 26 alone read 14 paid / 1 organic and Nov 25 had 4 organic). November closed 84% paid / 16% organic (about 151 / 29), the same split as October; Nov 29–Dec 5 was the biggest week on these bars: 82 orders, 65 paid / 17 organic (21% organic, the highest weekly share shown; Nov 29 was 4 of 10 organic, Dec 3 4 of 14, Dec 5 2 of 7). The four weekly rows are the last four complete Sunday–Saturday weeks; Nov 1–7 (25 + 6) has rolled off. December's first eleven full days were 80 paid / 18 organic on the dashboard's Dec 1–11 split (82% / 18%; by day 10 / 2, 14 / 1, 10 / 4, 9 / 1, 5 / 2, 3 / 0, 9 / 2, 5 / 1, 5 / 1, 5 / 3 and 5 / 1). The 7 days Dec 5–11 read 79% paid / 21% organic (about 37 / 10 of 47), against 81% / 19% for Nov 28–Dec 4 (about 64 / 15 of 79): paid sales fell much further than organic as spend was cut. Dec 6–11 belong to the week of Dec 6–12, which isn't complete until today ends, so the weekly bars are unchanged (re-checked Dec 12 after the sync). Nov counts marked ≈ are derived from the dashboard's rounded daily split; Nov 15–21 and Nov 22–28 are summed from each day's split and match the weekly card.</p>
     </div>
+    <h3 style="font-size:0.95rem;margin:22px 0 4px;">4 · What's missing</h3>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin:0 0 10px;">Data I could not reach yet</p>
     <div class="card" style="margin-top:12px;">
-      <div class="section-note" style="margin-bottom:10px;">Meta vs. TikTok — September (final)</div>
-      <div class="compare">
-        <div class="compare-metric">
-          <div class="cm-label">ROAS (first-purchase)</div>
-          <div class="cm-row"><span class="cm-swatch" style="background:var(--series-meta)"></span><span class="cm-name">Meta</span><div class="cm-track"><div class="cm-fill" style="width:100%;background:var(--series-meta)"></div></div><span class="cm-val">1.20</span></div>
-          <div class="cm-row"><span class="cm-swatch" style="background:var(--series-tiktok)"></span><span class="cm-name">TikTok</span><div class="cm-track"><div class="cm-fill" style="width:78%;background:var(--series-tiktok)"></div></div><span class="cm-val">0.93</span></div>
-        </div>
-        <div class="compare-metric">
-          <div class="cm-label">Cost per Sale (SAR, lower is better)</div>
-          <div class="cm-row"><span class="cm-swatch" style="background:var(--series-meta)"></span><span class="cm-name">Meta</span><div class="cm-track"><div class="cm-fill" style="width:71%;background:var(--series-meta)"></div></div><span class="cm-val">301</span></div>
-          <div class="cm-row"><span class="cm-swatch" style="background:var(--series-tiktok)"></span><span class="cm-name">TikTok</span><div class="cm-track"><div class="cm-fill" style="width:100%;background:var(--series-tiktok)"></div></div><span class="cm-val">425</span></div>
-        </div>
-        <div class="compare-metric">
-          <div class="cm-label">Cost per Lead (SAR, lower is better)</div>
-          <div class="cm-row"><span class="cm-swatch" style="background:var(--series-meta)"></span><span class="cm-name">Meta</span><div class="cm-track"><div class="cm-fill" style="width:100%;background:var(--series-meta)"></div></div><span class="cm-val">58</span></div>
-          <div class="cm-row"><span class="cm-swatch" style="background:var(--series-tiktok)"></span><span class="cm-name">TikTok</span><div class="cm-track"><div class="cm-fill" style="width:100%;background:var(--series-tiktok)"></div></div><span class="cm-val">58</span></div>
-        </div>
-        <div class="compare-metric">
-          <div class="cm-label">Spend (SAR) vs. Sales delivered</div>
-          <div class="cm-row"><span class="cm-swatch" style="background:var(--series-meta)"></span><span class="cm-name">Meta</span><div class="cm-track"><div class="cm-fill" style="width:78%;background:var(--series-meta)"></div></div><span class="cm-val">28,312 → 94 sales</span></div>
-          <div class="cm-row"><span class="cm-swatch" style="background:var(--series-tiktok)"></span><span class="cm-name">TikTok</span><div class="cm-track"><div class="cm-fill" style="width:100%;background:var(--series-tiktok)"></div></div><span class="cm-val">36,162 → 85 sales</span></div>
-          <p style="font-size:0.76rem;color:var(--text-muted);margin:8px 0 0;">TikTok was the stronger channel in Jul–Aug (1.98 ROAS in July) but stayed below breakeven for all of September while taking 56% of the budget. Leads cost the same on both platforms (58 SAR); TikTok's leads just close less often. Last week: Meta 1.16 vs. TikTok 0.63. Oct 1–18: Meta 1.28 (51 sales, 284 SAR each) vs. TikTok 0.73 (31 sales, 500 SAR each), with TikTok taking 52% of the spend.</p>
-        </div>
-      </div>
+      <h3 style="font-size:0.88rem;margin-bottom:4px;">Not yet checked: the ad accounts themselves</h3>
+      <p style="font-size:0.78rem;color:var(--text-secondary);margin:0;">Everything above comes from Maher's dashboard. When I tried to open the ad accounts, Meta Ads Manager asked for an email confirmation for the signed-in account and TikTok Ads was not signed in, so I have no campaign-, ad set- or creative-level data yet. Once those are open I'll check, per campaign: cost per result and CTR trend over the last 14 days, frequency and creative fatigue on Meta, which creatives and audiences carry each platform's cost per sale (last 14 days, Meta 584 vs TikTok 792 SAR), why TikTok's cost per sale ran 910 SAR in Dec 1–11 against Meta's 577, why both channels' spend was cut on Dec 5–9 (1,916–2,600 SAR a day in total, against 5,231–6,584 on Dec 1–4, before 3,034–3,238 on Dec 10–11), and what the Dec 1–4 step-up was buying. Those answers decide where any extra spend should go.</p>
     </div>
   </section>
 
   <section id="sales">
     <div class="section-head">
       <div><span class="eyebrow">New · Maher's dashboard, /sales tab</span><h2>Sales — leads vs. closes (Maged)</h2></div>
-      <div class="section-note">Leads come in through GHL direct messages (WhatsApp/FB/IG/TikTok); Maged contacts them and closes the sale. Karim asked for this tracked here starting today.</div>
+      <div class="section-note">Leads come in through GHL direct messages (WhatsApp/FB/IG/TikTok); Maged contacts them and closes the sale. Each month is read separately, Sep 1–30, Oct 1–31 and Nov 1–30 (November final as read Dec 2). November's change figures compare it with the previous 30 days. December so far (Dec 1–11, read Dec 12 ~1:50 PM Riyadh; chats synced 07:40, orders 13:30 Dec 12 Riyadh) is in the strip below the tiles; most of its measures need 7 days to mature. The last direct GHL check of December's DS orders was on Dec 4 (8:30 AM Riyadh); the GHL connector wasn't available on Dec 5–11 (it needs reconnecting) and wasn't re-tried on Dec 12.</div>
     </div>
-    <div class="tile-grid">
-      <div class="tile">
-        <div class="t-label">New DM Leads</div>
-        <div class="t-value">2,404</div>
-        <div class="t-foot">Wrote in, never bought anything · 3,165 conversations · ▲ 2.2% vs prior 89 days</div>
-      </div>
-      <div class="tile">
-        <div class="t-label">Got a Reply (24h)</div>
-        <div class="t-value">93%</div>
-        <div class="t-foot">From a person · 2,227 of 2,397 leads</div>
-      </div>
-      <div class="tile flag">
-        <div class="t-label">Bought Through DS</div>
-        <div class="t-value">2.1%</div>
-        <div class="t-foot">Within 7 days · 47 of 2,260 leads · 2.8% within 30 days</div>
-      </div>
-      <div class="tile">
-        <div class="t-label">DS Orders</div>
-        <div class="t-value">79</div>
-        <div class="t-foot">28,835 SAR in orders · 65 from leads who wrote in first · ▲ 17.9%</div>
-      </div>
-      <div class="tile">
-        <div class="t-label">Speed to Lead</div>
-        <div class="t-value">4.2 <span style="font-size:0.8rem;color:var(--text-muted)">h</span></div>
-        <div class="t-foot">Median first human reply · only 8% answered within 15 min, 46% took 4–24 h</div>
-      </div>
-      <div class="tile">
-        <div class="t-label">Dead Space</div>
-        <div class="t-value">12 <span style="font-size:0.8rem;color:var(--text-muted)">min</span></div>
-        <div class="t-foot">Median wait once the lead has answered us</div>
-      </div>
-      <div class="tile">
-        <div class="t-label">Charged (DS buyers)</div>
-        <div class="t-value">16,425 <span style="font-size:0.8rem;color:var(--text-muted)">SAR</span></div>
-        <div class="t-foot">First month · +14,600 SAR in renewals since</div>
-      </div>
-      <div class="tile">
-        <div class="t-label">Written Reply Lift</div>
-        <div class="t-value">3.4%</div>
-        <div class="t-foot">DS conversion when a person wrote back (30% of leads) vs. 2.1% overall. Correlation, not proof.</div>
+    <div class="mrow">
+      <div class="mrow-h">New DM leads — wrote in, never bought</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Sep</span>New leads</div>
+          <div class="t-value">746</div>
+          <div class="t-delta down bad">▼ 37.9% vs the 30 days before</div>
+          <div class="t-foot">967 conversations · about 25 a day</div>
+        </div>
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Oct</span>New leads</div>
+          <div class="t-value">866</div>
+          <div class="t-delta up good">▲ 12.3% vs the 31 days before</div>
+          <div class="t-foot">1,042 conversations · about 28 a day</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Nov final</span>New leads</div>
+          <div class="t-value">830</div>
+          <div class="t-delta down bad">▼ 1.5% vs the previous 30 days</div>
+          <div class="t-foot">1,079 conversations · about 28 a day · 27 more were former members (CS work) · a little below October's 866</div>
+        </div>
       </div>
     </div>
-    <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;">From <a href="https://ma-dashboard-theta.vercel.app/sales" target="_blank" rel="noopener">the /sales tab</a>, last 90 days (the tab's default window), refreshed Oct 18. The tab doesn't split by DM channel. A "sale" here is a completed order from Majed's Direct Sales funnel, read from GHL. The tab estimates ~7 IG/FB leads are double-counted when they reappear on WhatsApp. 60% of first replies are automated; when a person replies, it's a template 72% of the time.</p>
+    <div class="mrow">
+      <div class="mrow-h">Got a reply from a person within 24 hours</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Sep</span>Replied</div>
+          <div class="t-value">91%</div>
+          <div class="t-foot">676 of 746 leads at least 24 h old</div>
+        </div>
+        <div class="tile flag">
+          <div class="t-label"><span class="mtag">Oct</span>Replied</div>
+          <div class="t-value">79%</div>
+          <div class="t-delta down bad">▼ 11.6 pts vs the 31 days before</div>
+          <div class="t-foot">687 of 866 leads at least 24 h old</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Nov final</span>Replied</div>
+          <div class="t-value">89%</div>
+          <div class="t-delta up good">▲ 9.3 pts vs the previous 30 days</div>
+          <div class="t-foot">735 of 830 leads at least 24 h old</div>
+        </div>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">Bought through Direct Sales within 7 days</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Sep</span>DS conversion</div>
+          <div class="t-value">2.4%</div>
+          <div class="t-foot">18 of 746 leads · 2.5% within 30 days</div>
+        </div>
+        <div class="tile flag">
+          <div class="t-label"><span class="mtag">Oct</span>DS conversion</div>
+          <div class="t-value">1.4%</div>
+          <div class="t-delta down bad">▼ 0.8 pts</div>
+          <div class="t-foot">12 of 866 leads · 4.0% within 30 days (7 of 174)</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Nov final</span>DS conversion</div>
+          <div class="t-value">2.0%</div>
+          <div class="t-delta up good">▲ 0.6 pts vs the previous 30 days</div>
+          <div class="t-foot">14 of 707 leads that have had 7 days (123 wrote in too recently) · 2.2% of leads that got a reply · 1.7% within 30 days (1 of 58)</div>
+        </div>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">Direct Sales orders</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Sep</span>DS orders</div>
+          <div class="t-value">23</div>
+          <div class="t-delta down bad">▼ 36.1%</div>
+          <div class="t-foot">23 orders × 365 SAR = 8,395 SAR · 18 of them from leads who wrote in first (6,570 SAR)</div>
+        </div>
+        <div class="tile flag">
+          <div class="t-label"><span class="mtag">Oct</span>DS orders</div>
+          <div class="t-value">16</div>
+          <div class="t-delta down bad">▼ 33.3%</div>
+          <div class="t-foot">16 orders × 365 SAR = 5,840 SAR · 12 of them from leads who wrote in first (4,380 SAR)</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Nov final</span>DS orders</div>
+          <div class="t-value">33</div>
+          <div class="t-delta up good">▲ 106.3% vs the previous 30 days</div>
+          <div class="t-foot">33 orders × 365 SAR = 12,045 SAR (GHL and the dashboard agree; verified below) · 29 from leads who wrote in first (10,585 SAR) · 5 on Nov 16, 5 on Nov 29, 4 on Nov 30 · more than double October's 16</div>
+        </div>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">Speed to lead — median first human reply</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Sep</span>Speed to lead</div>
+          <div class="t-value">4.2 h</div>
+          <div class="t-foot">10% within 15 min · 44% took 4–24 h · 12% got no reply</div>
+        </div>
+        <div class="tile flag">
+          <div class="t-label"><span class="mtag">Oct</span>Speed to lead</div>
+          <div class="t-value">4.0 h</div>
+          <div class="t-delta up good">▼ 4.8%</div>
+          <div class="t-foot">9% within 15 min · 39% took 4–24 h · 20% got no reply</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Nov final</span>Speed to lead</div>
+          <div class="t-value">22 min</div>
+          <div class="t-delta up good">▼ 90.6% vs the previous 30 days</div>
+          <div class="t-foot">22 min median · 41% within 15 min · 23% took 4–24 h · 14% got no reply · 1 in 10 waited over 11.7 h</div>
+        </div>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">Dead space and written replies</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Sep</span>Dead space</div>
+          <div class="t-value">14 min</div>
+          <div class="t-foot">Written first reply 22.3% · something written back to 36.3% of leads (they bought at 4.1% vs 2.4%)</div>
+        </div>
+        <div class="tile flag">
+          <div class="t-label"><span class="mtag">Oct</span>Dead space</div>
+          <div class="t-value">10 min</div>
+          <div class="t-foot">Written first reply 17.0% · something written back to 27.6% of leads (2.9% vs 1.4%)</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Nov final</span>Dead space</div>
+          <div class="t-value">1 min</div>
+          <div class="t-foot">▼ 88.9% · Written first reply 44.1% · something written back to 59.6% of leads (they bought at 3.4% vs 2.0%)</div>
+        </div>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">Charged — first month, DS buyers</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Sep</span>Charged</div>
+          <div class="t-value">6,570 SAR</div>
+          <div class="t-foot">18 lead-matched DS buyers × 365 SAR · +5,840 SAR in renewals since</div>
+        </div>
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Oct</span>Charged</div>
+          <div class="t-value">4,380 SAR</div>
+          <div class="t-delta down bad">▼ 29.4%</div>
+          <div class="t-foot">12 lead-matched DS buyers × 365 SAR · +730 SAR in renewals since</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Nov final</span>Charged</div>
+          <div class="t-value">5,110 SAR</div>
+          <div class="t-delta up good">▲ 16.7% vs the previous 30 days</div>
+          <div class="t-foot">14 lead-matched DS buyers who have had their 7 days × 365 SAR · +365 SAR in renewals since</div>
+        </div>
+      </div>
+    </div>
+    <div class="card nov" style="margin-top:12px;">
+      <h3 style="font-size:0.88rem;margin-bottom:8px;"><span class="novtag">Dec so far</span>December 1–11 on the /sales tab</h3>
+      <div class="tile-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));">
+        <div class="tile"><div class="t-label">New leads</div><div class="t-value">315</div><div class="t-foot">▲ 1.6% vs the previous 11 days · 377 conversations · 16 former members (CS) · ~29 a day</div></div>
+        <div class="tile flag"><div class="t-label">Replied</div><div class="t-value">52%</div><div class="t-foot">158 of 305 leads at least 24 h old · ▼ 37.6 pts vs the previous 11 days (52% on the Dec 11 read, 97% on Dec 3); this period isn't fully mature yet</div></div>
+        <div class="tile"><div class="t-label">DS conversion</div><div class="t-value">5.0%</div><div class="t-foot">7 of the 139 leads that have had 7 days (176 wrote in too recently) · ▼ 0.8 pts vs the previous 11 days · 3.3% of leads that got a reply · 2,555 SAR charged so far (▼ 58.8%)</div></div>
+        <div class="tile"><div class="t-label">DS orders</div><div class="t-value">18</div><div class="t-foot">6,570 SAR · 13 from leads who wrote in first (4,745 SAR) · ▼ 14.3% vs the previous 11 days · dashboard, orders synced 13:30 Dec 12 (GHL showed 5 by 8:30 AM Dec 4)</div></div>
+        <div class="tile flag"><div class="t-label">Speed to lead / dead space</div><div class="t-value">57 min</div><div class="t-foot">median over 180 answered leads (49 min on the Dec 11 read) · 20% within 15 min · 15% took 4–24 h · 47% no reply · 1 in 10 waited over 15 h 12 min · dead space 1 min</div></div>
+        <div class="tile flag"><div class="t-label">Written messages</div><div class="t-value">27.6%</div><div class="t-foot">of everything sent to leads (▼ 32.5 pts; 26.7% on the Dec 11 read, 51.5% in November) · 28% of first replies written, 51% automated</div></div>
+      </div>
+    </div>
+<div class="card nov" style="margin-top:12px;">
+      <h3 style="font-size:0.88rem;margin-bottom:4px;"><span class="novtag">Checked in GHL</span>Where the Direct Sales numbers come from</h3>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:0 0 10px;">Re-pulled straight from GHL at about 8:45 AM Riyadh, Dec 4 (list-orders, paid, location, Dec 1 to today): all 45 paid orders, one page, all completed and live. Funnel orders are 365 SAR each. By Riyadh day: 12 on Dec 1 and 15 on Dec 2, matching the dashboard's new sales for both days, 14 on Dec 3 (full day; the dashboard's Dec 3 new sales, re-read Dec 5, also read 14), and 3 on Dec 4 by 8:30 AM. Not re-pulled since: the GHL connector wasn't available on Dec 5–11 and wasn't re-tried on Dec 12. November final (pulled Dec 2): 178 funnel orders, 64,970 SAR, plus 6 non-funnel orders (4,380 SAR), 33 of them DS-V2.</p>
+      <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
+        <thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);"><th style="padding:6px 8px;">GHL paid order source (December, Dec 1 to 8:30 AM Dec 4)</th><th style="padding:6px 8px;">Orders</th><th style="padding:6px 8px;">Revenue</th></tr></thead>
+        <tbody style="font-family:'IBM Plex Mono',monospace;">
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Instagram funnel (IG-V1; one a 100% coupon, 0 SAR)</td><td style="padding:6px 8px;">23</td><td style="padding:6px 8px;">8,030 SAR</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">TikTok funnel (TT-V1)</td><td style="padding:6px 8px;">8</td><td style="padding:6px 8px;">2,920 SAR</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Library funnel (LIB-V1)</td><td style="padding:6px 8px;">5</td><td style="padding:6px 8px;">1,825 SAR</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;"><b>Direct Sales funnel (DS-V2)</b></td><td style="padding:6px 8px;"><b>5</b></td><td style="padding:6px 8px;"><b>1,825 SAR</b></td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">EW funnel (EW-V1)</td><td style="padding:6px 8px;">2</td><td style="padding:6px 8px;">730 SAR</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Paid acquisition funnel (TMK-ACQ-EMP-V3.2, first order on this page)</td><td style="padding:6px 8px;">1</td><td style="padding:6px 8px;">365 SAR</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;"><b>Total paid funnel orders</b></td><td style="padding:6px 8px;"><b>44</b></td><td style="padding:6px 8px;"><b>15,695 SAR</b></td></tr>
+          <tr><td style="padding:6px 8px;font-family:inherit;">Plus non-funnel paid orders (payment link "Tamkeen first month, auto-renew", Dec 4)</td><td style="padding:6px 8px;">1</td><td style="padding:6px 8px;">365 SAR</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.78rem;color:var(--text-secondary);margin:10px 0 0;"><b>This table is as of the Dec 4, 8:30 AM Riyadh GHL pull; the GHL connector wasn't available on Dec 5–11 (it needs reconnecting).</b> At that point GHL showed 5 DS-V2 orders, placed (Riyadh time) Dec 2 at 9:01 AM and Dec 3 at 12:43 PM, 4:31 PM, 4:54 PM and 6:20 PM. The dashboard has now gone well past it: its "Direct Sales Orders" card reads 18 for Dec 1–11 (6,570 SAR, orders synced 13:30 Dec 12), so 13 more DS orders landed after the Dec 4 pull. The DS orders tile above uses the dashboard's 18, since GHL couldn't be re-checked. 13 of the 18 came from leads who wrote in by DM first (dashboard match). November's 33 (12,045 SAR) matched between GHL and the dashboard; 29 of them came from leads who wrote in by DM first.</p>
+    </div>
+    <p style="font-size:0.8rem;color:var(--text-secondary);margin:14px 0 6px;"><b>Is it better or worse?</b> Better, and November closed as the strongest Direct Sales month on this page. First replies kept getting faster (4.2 h → 4.0 h → 22 min median), written first replies rose (22% → 17% → 44%), 89% of leads were answered within a day and there is almost no dead space. Lead volume held at about 28 a day (830, 1.5% below the previous 30 days and a little below October's 866). Direct Sales finished with 9 orders in the last two days (5 on Nov 29, 4 on Nov 30) for 33 in the month, more than double October's 16. On the dashboard's strict count, 2.0% of leads bought within 7 days, above October's 1.4% (September 2.4%). In November, leads who got a written reply bought at about 1.7× the rate (3.4% vs 2.0%). December has 18 DS orders so far (dashboard, Dec 1–11, orders synced 13:30 Dec 12), 13 of them from leads who wrote in first. Of its 315 leads, the 139 that have had 7 days bought at 5.0% (7), still the best early read on this page, but handling has slipped: 52% answered within a day (97% on Dec 3), 47% with no reply so far, the median first reply 57 minutes (49 on the Dec 11 read), written messages at 27.6% (73.5% on Dec 3), and automated messages the most common first reply (51%). In December, leads who got something written back haven't bought more often than the rest (4.2% vs 5.0%).</p>
+    <p style="font-size:0.74rem;color:var(--text-muted);margin:6px 0 0;">Correction: the 2,579 "new DM leads" shown earlier under a November label was the dashboard's rolling 90-day total (Aug 11–Nov 8), not November. Source: <a href="https://ma-dashboard-theta.vercel.app/sales" target="_blank" rel="noopener">the /sales tab</a>; Sep and Oct read on Nov 8, November final read Dec 2, Dec 1–11 read Dec 12 (~1:50 PM Riyadh), December DS orders last checked directly in GHL Dec 4. A "sale" is a completed order from Majed's Direct Sales funnel, read from GHL. In November, 26.5% of first replies were automated, and when a person sent the first reply it was a template 40% of the time.</p>
   </section>
 
   <section id="engagement">
     <div class="section-head">
       <div><span class="eyebrow">Engagement &amp; Retention tabs</span><h2>Who's active, who's stalling</h2></div>
     </div>
+    <div class="card nov" style="margin-bottom:12px;">
+      <h3 style="font-size:0.95rem;margin-bottom:4px;"><span class="novtag">Trend</span>Is engagement getting better or worse?</h3>
+      <p style="font-size:0.82rem;color:var(--text-secondary);margin:0 0 4px;"><b>Slipping again, now a little below where November started.</b> 152 of 827 subscribed members (18.4%) touched the course in the last 7 days, down from 163 of 820 (19.9%) on Dec 11 and 185 on Dec 8, and below 19.4% on Nov 1. Cooling off rose to 236 and cold to 439 (53.1%). Week-1 completion fell from 37% (Aug, Sep) to 31% for the October cohort; November's read is 34% (59 of 176), and December's early read is 21% (11 of 53 whose first week has closed; 19% of 42 on Dec 11). The wider CRM's "healthy" count has been flat near 8% of scored contacts since early September (tier counts after Nov 8 are on the chart only).</p>
+    <div class="mrow">
+      <div class="mrow-h">Paying members: active this week / cooling off / cold</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Nov 1</span>Snapshot of 818 members</div>
+          <div class="t-value">159 / 221 / 438</div>
+          <div class="t-foot">Active 19.4% · cooling off 27.0% · cold 53.5%</div>
+        </div>
+        <div class="tile nov">
+          <div class="t-label"><span class="novtag">Dec 12</span>Snapshot of 827 members</div>
+          <div class="t-value">152 / 236 / 439</div>
+          <div class="t-foot">Active 18.4% · cooling off 28.5% · cold 53.1% · 390 cold are still paying but not watching · GHL synced 07:34 Dec 12 · Dec 11: 163 / 225 / 432 · Dec 10: 155 / 229 / 440 · Dec 9: 168 / 223 / 429 · Dec 8: 185 / 208 / 431 · Dec 6: 178 / 220 / 425 · Dec 5: 172 / 218 / 431 · Dec 3: 175 / 213 / 423 · Dec 2: 166 / 212 / 428 · Nov 29: 142 / 224 / 427 · Nov 27: 142 / 214 / 437 · Nov 26: 130 / 214 / 439 · Nov 24: 134 / 213 / 433 · Nov 23: 131 / 214 / 432 · Nov 22: 145 / 204 / 429 · Nov 19: 146 / 192 / 439 · Nov 18: 148 / 191 / 442 · Nov 16 read 3 / 285 / 466 on stale data · Nov 12: 119 / 203 / 456 · Nov 8: 139 / 215 / 437</div>
+        </div>
+        <div class="tile flag">
+          <div class="t-label"><span class="mtag">Change</span>Since Nov 1</div>
+          <div class="t-value">Slightly lower</div>
+          <div class="t-delta">Active ▼ 7 (19.4% → 18.4%) · cooling off ▲ 15 · cold ▲ 1 · base ▲ 9</div>
+          <div class="t-foot">The dashboard keeps no earlier history for this split, so earlier months can't be compared. It is read as of today only.</div>
+        </div>
+      </div>
+    </div>
+    <div class="mrow">
+      <div class="mrow-h">Share of each signup cohort finishing week 1 on time</div>
+      <div class="three-col">
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Aug cohort</span>Week 1 finish</div>
+          <div class="t-value">37%</div>
+          <div class="t-foot">153 of 414 · week 2 20% · week 4 9.9%</div>
+        </div>
+        <div class="tile">
+          <div class="t-label"><span class="mtag">Sep cohort</span>Week 1 finish</div>
+          <div class="t-value">37%</div>
+          <div class="t-delta ">same as Aug</div>
+          <div class="t-foot">86 of 234 · week 2 19% · week 4 9.4%</div>
+        </div>
+        <div class="tile nov flag">
+          <div class="t-label"><span class="novtag">Oct cohort</span>Week 1 finish</div>
+          <div class="t-value">31%</div>
+          <div class="t-delta down bad">▼ 6 pts vs Sep</div>
+          <div class="t-foot">59 of 188 · week 2 15% (28 of 188) · week 3 11% (21 of 188) · week 4 7.4% (14 of 188, now fully matured) · Nov cohort week 1: 34% (59 of 176) · Dec: 21% so far (11 of 53)</div>
+        </div>
+      </div>
+    </div>
+      <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-secondary);margin:14px 0 6px;">All scored CRM contacts by engagement tier (paying or not)</div>
+      <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
+        <thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);"><th style="padding:6px 8px;">Snapshot</th><th style="padding:6px 8px;">Healthy</th><th style="padding:6px 8px;">Cooling off</th><th style="padding:6px 8px;">At risk</th><th style="padding:6px 8px;">Critical</th><th style="padding:6px 8px;">Total scored</th><th style="padding:6px 8px;">Healthy share</th></tr></thead>
+        <tbody style="font-family:'IBM Plex Mono',monospace;">
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Aug 26</td><td style="padding:6px 8px;">89</td><td style="padding:6px 8px;">148</td><td style="padding:6px 8px;">103</td><td style="padding:6px 8px;">1,460</td><td style="padding:6px 8px;">1,800</td><td style="padding:6px 8px;">4.9%</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Sep 9</td><td style="padding:6px 8px;">189</td><td style="padding:6px 8px;">166</td><td style="padding:6px 8px;">126</td><td style="padding:6px 8px;">1,469</td><td style="padding:6px 8px;">1,950</td><td style="padding:6px 8px;">9.7%</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Oct 9</td><td style="padding:6px 8px;">172</td><td style="padding:6px 8px;">210</td><td style="padding:6px 8px;">199</td><td style="padding:6px 8px;">1,580</td><td style="padding:6px 8px;">2,161</td><td style="padding:6px 8px;">8.0%</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="padding:6px 8px;font-family:inherit;">Nov 1</td><td style="padding:6px 8px;">181</td><td style="padding:6px 8px;">206</td><td style="padding:6px 8px;">195</td><td style="padding:6px 8px;">1,718</td><td style="padding:6px 8px;">2,300</td><td style="padding:6px 8px;">7.9%</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:var(--accent-soft);"><td style="padding:6px 8px;font-family:inherit;">Nov 8</td><td style="padding:6px 8px;">187</td><td style="padding:6px 8px;">193</td><td style="padding:6px 8px;">208</td><td style="padding:6px 8px;">1,741</td><td style="padding:6px 8px;">2,329</td><td style="padding:6px 8px;">8.0%</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.76rem;color:var(--text-muted);margin:8px 0 0;">The contact base grew from 1,800 to 2,329 but almost all of that growth landed in "critical" (1,460 → 1,741), meaning people who signed up and never engaged. Healthy doubled from 89 on Aug 26 to 189 on Sep 9, then drifted back to 172–187. Median time to finish week 1 is 3.3 days (402 finishers, Dec 12 after the sync; 3.2 on Nov 8). Scored contacts: 2,576 on Dec 12, 825 of whom hold a subscription; tier counts after Nov 8 are only on the dashboard's chart and were not read as numbers.</p>
+    </div>
     <div class="two-col">
       <div class="card">
-        <h3 style="font-size:0.88rem;margin-bottom:12px;">Where the 867 subscribed members stand</h3>
+        <h3 style="font-size:0.88rem;margin-bottom:12px;">Where the 827 subscribed members stand</h3>
         <div class="mix-bar">
-          <div style="width:21%;background:var(--good)"></div>
-          <div style="width:26%;background:var(--warning)"></div>
-          <div style="width:53%;background:var(--critical)"></div>
+          <div style="width:18.4%;background:var(--good)"></div>
+          <div style="width:28.5%;background:var(--warning)"></div>
+          <div style="width:53.1%;background:var(--critical)"></div>
         </div>
         <div class="mix-legend">
-          <span class="li"><span class="dot" style="background:var(--good)"></span>Active this week — 178 (21%)</span>
-          <span class="li"><span class="dot" style="background:var(--warning)"></span>Cooling off (8–30d) — 231 (27%)</span>
-          <span class="li"><span class="dot" style="background:var(--critical)"></span>Cold (30d+) — 458 (53%)</span>
+          <span class="li"><span class="dot" style="background:var(--good)"></span>Active this week — 152 (18%)</span>
+          <span class="li"><span class="dot" style="background:var(--warning)"></span>Cooling off (8–30d) — 236 (29%)</span>
+          <span class="li"><span class="dot" style="background:var(--critical)"></span>Cold (30d+) — 439 (53%)</span>
         </div>
-        <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;">170 of the cold members never recorded any activity at all. 365 cold members are still paying but not watching, and 93 are in card retry (up from 72). Median time to finish week 1 is 3.1 days.</p>
+        <p style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;">137 of the cold members never recorded any activity at all (302 went quiet). 390 cold members are still paying but not watching, and 49 are in card retry. Of the cooling-off group, 109 last touched the course 8–14 days ago and 127 15–30 days ago. Median time to finish week 1 is 3.3 days (402 finishers since Aug 5).</p>
       </div>
       <div class="card">
         <h3 style="font-size:0.88rem;margin-bottom:4px;">Aug 2026 cohort — week-by-week finish rate</h3>
@@ -653,80 +1325,12 @@
           <div class="funnel-col"><span class="funnel-pct">11%</span><div class="funnel-bar" style="height:24px;background:var(--seq-2)"></div><span class="funnel-lbl">Week 3</span></div>
           <div class="funnel-col"><span class="funnel-pct">9.9%</span><div class="funnel-bar" style="height:21px;background:var(--seq-1)"></div><span class="funnel-lbl">Week 4</span></div>
         </div>
-        <p style="font-size:0.76rem;color:var(--text-muted);margin-top:6px;">Aug is the latest cohort with all four weeks matured (week 4: 41 of 414). The Sep cohort (n=234) has landed in the same place: 37% week 1, 19% week 2, 10% week 3, and 9.4% week 4 so far (on 160 members). October so far: 34% finished week 1 (23 of 67) and 11% week 2 (2 of 18, too early to read). Steepest drop is week 1→2. Top stall point: "التدريب الثالث – البقاء داخل الموقف لفترة أطول" (10% of cold members' last lesson).</p>
+        <p style="font-size:0.76rem;color:var(--text-muted);margin-top:6px;">Aug is the latest cohort with all four weeks matured (week 4: 41 of 414). The Sep cohort (n=234) has landed in the same place: 37% week 1, 19% week 2, 10% week 3, and 9.4% week 4 (22 of 234). October (n=188, now fully matured): 31% finished week 1 (59 of 188), 15% week 2 (28 of 188), 11% week 3 (21 of 188), and 7.4% week 4 (14 of 188). November (n=176): 34% on week 1 (59 of 176), week 2 14% (21 of 150), week 3 5.1% (5 of 98), week 4 10% (5 of 48, still opening). December (n=97) is still maturing: 21% on week 1 so far (11 of 53). Steepest drop is week 1→2. Top stall points: "أهلاً بك في تمكين" (8.0% of cold members' last lesson, 30 members) and "GoKollab كيف تتنقل في" (6.4%, 24), with "التدريب الثالث - البقاء داخل الموقف لفترة أطول" next (6.1%, 23).</p>
       </div>
     </div>
     <div class="card" style="margin-top:12px;">
       <h3 style="font-size:0.88rem;margin-bottom:6px;">A caution on the obvious assumption</h3>
-      <p style="font-size:0.82rem;color:var(--text-secondary);margin:0;">The dashboard's own "Does Week 1 Predict Staying?" widget shows <b>96%</b> of members who finished week 1 are still active at day 30, vs. <b>94%</b> of those who didn't (222 of 232 vs. 269 of 286). The day-60 gap that showed up in early reads has now closed: <b>60% vs. 59%</b> on 96 and 114 members. Sample is still small per the dashboard's own caveat, but it's worth not assuming onboarding activation is the whole churn story until this firms up.</p>
-    </div>
-  </section>
-
-  <section id="team">
-    <div class="section-head">
-      <div><span class="eyebrow">Master Initiative Tracker — Sept 2026 (Asana), built Sep 24</span><h2>What everyone's working on</h2></div>
-    </div>
-    <p style="font-size:0.82rem;color:var(--text-secondary);max-width:72ch;margin:0 0 16px;">Karim had the team consolidate onto one board, and this is now the only Asana view this dashboard reads. It's not task-count or overdue tracking — due dates and priority are still blank on all 31 items — what's below is each person's own reported status, blockers and next step for their current initiatives, as logged on the board. Still not using open/overdue metadata as a proxy for who's working, per Karim's standing call on that.</p>
-    <div class="team-grid">
-
-      <div class="person">
-        <div class="person-head"><div><div class="person-name">Hisham</div><div class="person-role">Academy Manager</div></div></div>
-        <ul>
-          <li>Tahaluf Tamkeen Launch (8-week edition) — in progress, blocked on Maher + design contributors for Week 1 assets</li>
-          <li>Ezdehar migration off Teachable to GoHighLevel/GoKollab — in progress, waiting on Maher's interactive assessment tool</li>
-          <li>Coaching pilot (4 slots/month) — building the GHL booking calendar, opens around pilot day 14</li>
-        </ul>
-        <div class="note">Plus 3 more ongoing (community management, the webinar cycle, a Skool benchmark study). Also still carries commercial/P&amp;L and product-roadmap scope from before Karim joined — see Roles &amp; Escalation in the framework doc for the handoff conversation that's still needed.</div>
-      </div>
-
-      <div class="person">
-        <div class="person-head"><div><div class="person-name">Ahmed Maher</div><div class="person-role">Growth &amp; Systems</div></div></div>
-        <ul>
-          <li>TikTok landing page rebuild — done, rolling to 100% of traffic; next is a video-testimonial A/B test</li>
-          <li>Funnel rebuild (7 funnels on custom code) — nearly done, one 30% A/B test left before full rollout</li>
-          <li>Business dashboard (the one this Control Room reads from) — nearly complete, still doing accuracy checks</li>
-          <li>3 initiatives — Bundle Upsell, Ezdhar Webinar Funnel, Quiz Funnel — all blocked on the same thing: copy from Raed</li>
-        </ul>
-        <div class="note">In-House Media Buying automation is built and tested but paused until ad performance recovers; the Big-Picture Marketing Analysis is ready to present, just needs a meeting on the calendar. Broadest scope on the team — growth, retention automations, paid media, and the dashboard all sit with him.</div>
-      </div>
-
-      <div class="person">
-        <div class="person-head"><div><div class="person-name">Ahmed Sayed</div><div class="person-role">GHL Admin &amp; Retention</div></div></div>
-        <ul>
-          <li>HyperPay — approved and production-ready, on hold until the business license renews (expected mid-to-late Oct)</li>
-          <li>Tamara — live keys arrived Sep 22, building the main checkout structure this week</li>
-          <li>Tabby — test environment submitted, waiting on Tabby's own ~3-day approval window</li>
-        </ul>
-        <div class="note">All three installment integrations are moving in parallel at different stages — the two areas closest to the churn numbers above. Also flagged on his own tasks: no formal escalation path yet for refund/dispute calls in the 25–30 tickets/day support queue.</div>
-      </div>
-
-      <div class="person">
-        <div class="person-head"><div><div class="person-name">Raed</div><div class="person-role">Content Creator</div></div></div>
-        <ul>
-          <li>Organic content calendar — week 1 of a 5-week cycle done, 4 weeks left</li>
-          <li>Cancellation follow-up calls — not started yet; plan is to call 10 recently-cancelled subscribers to learn why</li>
-          <li>Blocked: the Meta account is currently restricted from posting Stories</li>
-        </ul>
-        <div class="note">The cancellation calls are worth watching directly against the churn numbers above once they happen. He's also the copy dependency holding up 3 of Maher's funnels (Bundle Upsell, Ezdhar Webinar, Quiz Funnel).</div>
-      </div>
-
-      <div class="person">
-        <div class="person-head"><div><div class="person-name">Moaz</div><div class="person-role">Video Editor</div></div></div>
-        <ul>
-          <li>Week 3 ad/video batch — 1 lecture, 4 ad sets and 6 edits done; 4 ads remaining</li>
-        </ul>
-        <div class="note">Just got a named owner on the tracker board today (previously unassigned) — only one item is currently logged for him there; worth checking whether the rest of his queue needs adding.</div>
-      </div>
-
-      <div class="person">
-        <div class="person-head"><div><div class="person-name">Maged</div><div class="person-role">Sales (Conversion)</div></div></div>
-        <ul>
-          <li>Lead qualification &amp; conversion, daily sales messaging, and following up with interested-not-yet-purchased customers — all ongoing</li>
-          <li>No Asana account, so his 4 items on the board are unassigned there and tracked by name only</li>
-        </ul>
-        <div class="note">Flagged needs from his own notes: current pricing/offers, guaranteed platform access, and a consistent follow-up process. Conversion rate itself is still tracked through GHL/sales data, not this board — worth a live tile here once connected.</div>
-      </div>
-
+      <p style="font-size:0.82rem;color:var(--text-secondary);margin:0;">The dashboard's own "Does Week 1 Predict Staying?" widget shows <b>96%</b> of members who finished week 1 are still active at day 30, vs. <b>94%</b> of those who didn't (341 of 354 vs. 445 of 474, Dec 12). At day 60 it is still slightly the other way: <b>56% vs. 60%</b> (167 of 296 vs. 227 of 380), so week-1 finishers are not staying longer. Sample is still small per the dashboard's own caveat, but it's worth not assuming onboarding activation is the whole churn story until this firms up.</p>
     </div>
   </section>
 
@@ -734,56 +1338,63 @@
     <div class="section-head">
       <div><span class="eyebrow">What the numbers add up to</span><h2>Insights</h2></div>
     </div>
+        <h3 style="font-size:0.95rem;margin:18px 0 4px;">Marketing</h3>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin:0 0 10px;">Orders, ad efficiency, attribution and lead handling</p>
     <div class="insight-grid">
-      <div class="insight">
-        <span class="tag">Process, not people</span>
-        <h3>The board finally has real, self-reported status</h3>
-        <p>Karim had the team consolidate onto one Asana board (Master Initiative Tracker, built Sep 24) — 31 items, each with the owner's own status, blockers and next step. Due dates and priority are still blank across the board, so it's not live tracking yet, but it's the richest single "who's doing what" source so far. See the Team section for what it says.</p>
+      <div class="insight crit">
+        <span class="tag">Goal · 300 new orders</span>
+        <h3>November closed at 180 of 300; December's first eleven days ran at a ~276 pace, and slowing</h3>
+        <p>November finished with 180 new sales, 60% of the 300 goal and 3.7% below October's same days, on 68,327 SAR of ad spend (380 SAR per new sale). December's first eleven days brought 98 (12, 15, 14, 10, 7, 3, 11, 6, 6, 8, 6), about double Nov 1–11's 48 on the dashboard's same-days comparison, but the daily count fell from 12.75 a day on Dec 1–4 to 6.6 on Dec 5–9 as spend was cut from ~5,200–6,600 SAR a day to ~1,900–2,600, and Dec 10–11 brought 8 and 6 on ~3,000–3,200. At the run rate December reaches ~276, at the last 7 days' pace ~232, and back at November's average ~218. Reaching 300 would take about 10.1 orders a day for the rest of the month, roughly 4,050 SAR of spend a day at the last-30-day CAC of 401, about 1.8× November's average. No December goal is recorded on this page yet.</p>
       </div>
       <div class="insight warn">
         <span class="tag">Spend</span>
-        <h3>TikTok is burning cash below breakeven</h3>
-        <p>September final: ROAS 0.93 vs. Meta's 1.20, on 1.3× Meta's spend, for a worse cost per sale (425 vs. 301 SAR). Last week it was 0.63 vs. 1.16, and October so far reads 0.73 vs. 1.28 (500 vs. 284 SAR per sale) while TikTok takes 52% of the spend. Still the clearest lever to improve CAC without adding budget.</p>
+        <h3>Both channels slipped every month; TikTok is still the weaker one in December</h3>
+        <p>Meta's first-purchase ROAS went 1.17 (Sep) → 1.00 (Oct) → 0.66 (Nov) and TikTok's 0.93 → 0.91 → 0.57. Cost per credited sale: Meta 308 → 365 → 561 SAR, TikTok 425 → 400 → 646 SAR. In December Meta has run about 580 SAR per sale (577 in Dec 1–11, ROAS 0.62; 640 in Dec 5–11), while TikTok has run 910 for Dec 1–11 (ROAS 0.40) and 809 in Dec 5–11 (7 sales on 5,660 SAR, ROAS 0.45). Both channels' daily spend was cut on Dec 5–9 (TikTok to 490–830 SAR a day, Meta to 1,100–1,800). A TikTok creative and targeting check is due before its spend goes back up. The bigger lever is still total efficiency (projected ROAS 1.77 for Dec 1–11 and 1.98 for November vs the 3.0 target).</p>
       </div>
       <div class="insight warn">
+        <span class="tag">Efficiency</span>
+        <h3>Every month since August has cost more per sale</h3>
+        <p>Cost per ad-credited sale went 259 SAR (Aug) → 364 (Sep) → 380 (Oct) → 589 (Nov), and blended CAC 211 → 271 → 274 → 380 SAR, with December so far at 416 (658 per credited sale). Projected-LTV ROAS went 3.21 → 3.08 → 1.98, well below the 3.0 target, and LTV:CAC is 2.9× on the last-30-day CAC of 401 (3.1× on November's own), below the 3× health bar. The latest week (Dec 5–11) read CAC 366 on much lower spend and projected ROAS 1.70. Scaling spend into falling efficiency is the main risk, so efficiency has to be fixed while spend ramps, not after.</p>
+      </div>
+      <div class="insight warn">
+        <span class="tag">Attribution</span>
+        <h3>More than a third of new leads have no source, so channel numbers are soft</h3>
+        <p>November: 1,008 of 2,404 new contacts (41.9%) carry no source, and 61 of 180 sales name no ad platform (29 have no ad signal at all). In Dec 1–11 the untraced share was 36.3% (241 contacts) with the GHL Contacts sync running clean (6 OK / 0 failed), and 36 of 98 sales named no ad platform (17 with no ad signal at all). The true cost per sale sits between 386 SAR (if every untraced sale came from ads) and 589 SAR (credited only) for November, and between 416 and 658 for Dec 1–11. Two attribution methods also disagree on how many sales are paid: about 151 on Overview's split, 116 by lead source. The Meta Ads sync failure of Dec 3–9 (now backfilled) moved Dec 1–8's recorded spend from 19,605 to 32,364 SAR and its CAC from 251 to 415, a reminder of how much a failed sync flatters CAC and ROAS. Don't cut a channel on one week.</p>
+      </div>
+      <div class="insight warn">
+        <span class="tag">Lead handling</span>
+        <h3>DM replies got faster in November; December's handling is slipping</h3>
+        <p>In November, 41% of DM leads got a first reply within 15 minutes (median 22 minutes, about a tenth of October's), yet 14% still got no reply and 23% waited 4–24 hours. 2.0% bought through Direct Sales within 7 days on the dashboard's strict count; leads who got a written reply bought at 3.4%. GHL and the dashboard both show 33 DS orders for November (5 on Nov 16, 5 on Nov 29, 4 on Nov 30), more than double October's 16, with new leads at ~28 a day. December has 18 so far (dashboard, Dec 1–11), 13 of them from DM leads, and 5.0% of the leads that have had 7 days bought. But handling has loosened: 52% of leads answered within a day so far, 47% with no reply yet, written messages at 28% and the median first reply up to 57 minutes. Written replies haven't shown a lift in December (4.2% vs 5.0%), so the near-term win is answering every lead, not only writing.</p>
+      </div>
+    </div>
+    <h3 style="font-size:0.95rem;margin:18px 0 4px;">Operations</h3>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin:0 0 10px;">Churn, payments, retention and data health</p>
+    <div class="insight-grid">
+      <div class="insight warn">
         <span class="tag">Data quality</span>
-        <h3>Two churn numbers, same dashboard</h3>
-        <p>Overview's rolling 30-day churn is 28.5%, up from 28.3% on Oct 10 and 23.9% on Sep 27; the payment-failed part keeps rising (10.0% on Oct 3 → 13.0% now) while chose-to-leave eased to 15.5%. Retention's recommended "Proper SaaS" card only shows the current month, now Oct 1–18 (17%), so September's figure on that method isn't readable as a number. Neither should anchor a KR target until Maher confirms which one is canonical.</p>
+        <h3>The two churn numbers agreed for November</h3>
+        <p>Retention's recommended "Proper SaaS" monthly churn for November is 24.5% (14.0% payment failed + 10.5% chose to leave), read from its monthly chart; Overview's rolling 30-day churn for Nov 3–Dec 2 was also 24.5% (13.9% + 10.6%, 199 of 812). For November the two match, so either can stand in for November. The rolling window has since moved on: it reads 24.2% for Nov 12–Dec 11 (13.8% + 10.4%, 188 of 776). They are still different calculations and diverged in October (Proper SaaS 29.7% for October vs. 28.2% on Overview's rolling window to Oct 31), so the KR target should still be pinned to one method. Proper SaaS is the one the dashboard recommends and is now readable by month (Sep 25.4%, Oct 29.7%, Nov 24.5%).</p>
       </div>
       <div class="insight good">
         <span class="tag">Quick win</span>
         <h3>A named, buyable fix for involuntary churn</h3>
-        <p>8.6% of people with failed payments are on cards that "don't support purchase" (mostly Saudi cards on international rails). Retries only recover 20.0% of these, and they cause 22.2% of first-charge failures for brand-new customers. Enabling Mada is a bounded, concrete fix sitting directly in the data.</p>
+        <p>8.9% of people with failed payments (28 of 282, last 30 days) are on cards that "don't support purchase" (mostly Saudi cards on international rails). Retries only recover 25.0% of these (4 of 16), against 39.6% overall. It also costs new orders: 12% of brand-new customers' first charges fail (29 of 236; 8 of those 29 on "doesn't support purchase" cards), and 13 never finished checkout. Recovering half of the failed first charges is worth roughly 14 extra orders a month. Enabling Mada is a bounded, concrete fix sitting directly in the data.</p>
       </div>
       <div class="insight">
         <span class="tag">Revenue ceiling</span>
         <h3>Members leave before the upsell even starts</h3>
-        <p>3.28-month average lifetime against a 12-month program, 27% completion on average. Half of starters are gone by their 3rd payment. Almost all Mind Power / Ezdhar revenue is currently unrealized.</p>
+        <p>3.23-month average lifetime against a 12-month program, 27% completion on average. More than half of starters (54%) are gone by their 3rd payment (46.4% still paying there). Almost all Mind Power / Ezdhar revenue is currently unrealized.</p>
       </div>
-      <div class="insight good">
+      <div class="insight warn">
         <span class="tag">Pipeline health</span>
-        <h3>All data feeds are syncing</h3>
-        <p>As of Oct 18 all 8 feeds in Settings → Sync Status ran successfully (GHL Contacts, Stripe, Meta, TikTok, GHL chat and orders, and the rollups). The status reads "Degraded" because two data checks flagged unusual days, including a spike of 19 failed payments on Oct 17. That's a business signal, not a sync failure. GHL Funnels, stale since ~Aug 25, is no longer listed. It isn't clear yet whether it was fixed, replaced by the new "GHL orders" feed, or retired.</p>
+        <h3>The Meta Ads sync has recovered and backfilled</h3>
+        <p>As of the Dec 12 read (about 1:50 PM Riyadh), Settings → Sync Status shows every source OK on today's 07:33–07:38 run. Meta Ads succeeded again (179 records); it is 4 OK / 4 failed over the last 7 days after failing Dec 3–9 with a malformed access token, and that week has backfilled. The status reads "Degraded" only because of 1 data check flagged in the last day (an anomaly flag, not a sync failure: 1 recovered payment on Dec 11 against a median of 3). Everything else is clean: GHL Contacts (32,983 records) and Stripe (4,834) at 6 / 0, TikTok (314), the invoiced-MRR rebuild and GHL chat messages (3,417) at 7 / 0, the summary compute at 8 / 0, and GHL orders (3,376 records, last run about 1:30 PM) at 151 / 0. Earlier anomaly log entries: Dec 9, 2 leavers against a median of 6 (a good day); Dec 8, new subscribers 6 against 13, 10 leavers against 6, ad spend 2,047 SAR against 5,231 (Meta 1,216 against 3,432). GHL Funnels, stale since ~Aug 25, is still not listed (about 109 days); it may have been replaced by the "GHL orders" feed.</p>
       </div>
       <div class="insight">
         <span class="tag">Worth watching, not concluding</span>
         <h3>Week-1 completion doesn't predict staying, so far</h3>
-        <p>At day 30, retention is 96% vs. 94% regardless of week-1 completion, and the day-60 gap from early reads has closed (60% vs. 59%, now on 96 and 114 members). Onboarding activation alone doesn't look like the churn lever; the drop-off at the 2nd and 3rd payment and failed cards look like bigger ones.</p>
+        <p>At day 30, retention is 96% vs. 94% regardless of week-1 completion, and at day 60 week-1 finishers are slightly lower (56% vs. 60%, on 296 and 380 members; Dec 12). Onboarding activation alone doesn't look like the churn lever; the drop-off at the 2nd and 3rd payment and failed cards look like bigger ones.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="directives">
-    <div class="section-head">
-      <div><span class="eyebrow">Drafted for you to send — I never message the team directly</span><h2>Today's directives</h2></div>
-    </div>
-    <div class="card">
-      <div class="directive"><div class="num">1</div><div><span class="to">To Maher</span><p>Which is our real churn number — the 28.5% rolling 30-day rate on Overview or Retention's "Proper SaaS" monthly figure — and can Retention show last month's number, not just the current month?</p></div></div>
-      <div class="directive"><div class="num">2</div><div><span class="to">To Maher</span><p>Let's pause or renegotiate TikTok — it stayed under breakeven all of September (0.93 ROAS vs. Meta's 1.20) while taking 56% of the budget, and it's at 0.73 so far in October vs. Meta's 1.28 (0.63 last week), while taking 52% of October's budget.</p></div></div>
-      <div class="directive"><div class="num">3</div><div><span class="to">To Maher</span><p>GHL Funnels no longer shows in Sync Status and everything reads healthy — was it fixed or retired, and does anything that relied on it need a backfill for the ~month it was stale?</p></div></div>
-      <div class="directive"><div class="num">4</div><div><span class="to">To Maher</span><p>Let's set 15 minutes for you to walk me through what's actually on your plate right now — that'll tell us more than any tool will.</p></div></div>
-      <div class="directive"><div class="num">5</div><div><span class="to">To Hisham &amp; Maher</span><p>Let's get Raed and Moaz into whatever daily check-in habit we start with the rest of the team, so their work is visible too.</p></div></div>
-      <div class="directive"><div class="num">6</div><div><span class="to">To Sayed</span><p>Can you scope enabling Mada as a payment method? It looks like it would directly cut a real chunk of our payment-failure churn.</p></div></div>
     </div>
   </section>
 
@@ -792,18 +1403,29 @@
       <div><span class="eyebrow">Carried from the RevOps Operating Framework doc</span><h2>Open decisions &amp; gaps</h2></div>
     </div>
     <div class="card gap-list">
-      <div class="gap-item"><span class="gdot" style="background:var(--good)"></span><span><b>Overall revenue &amp; churn targets — set by Karim.</b> Churn target: down 7%. New-joiner target: 400/month sustained — near-term goal is stabilizing back at August's pace (419); September closed at 238, well short, and October has 117 in its first 18 days (▼ 30% vs Sep 1–18), a pace of roughly 200 for the month.</span></div>
+      <div class="gap-item"><span class="gdot" style="background:var(--good)"></span><span><b>Overall revenue &amp; churn targets — set by Karim.</b> Churn target: down 7%. New-joiner target: 400/month sustained — near-term goal is stabilizing back at August's pace (419); September closed at 238, well short, October at 193 and November at 180 (against a one-month goal of 300).</span></div>
       <div class="gap-item"><span class="gdot" style="background:var(--good)"></span><span><b>Tamkeen pipeline — resolved.</b> "V2 - Tamkeen" is the active one in GHL — it's still taking new opportunities today. The two legacy pipelines ("Tamkeen," "Tamkeen Pipeline," together ~13,000 historical opportunities) have had zero new activity since ~Apr 20, 2026 — safe to treat as dead and eventually archive.</span></div>
       <div class="gap-item"><span class="gdot" style="background:var(--good)"></span><span><b>Agency name — resolved.</b> No name needed; refer to it as "Marketing Agency." Owner is Tareq.</span></div>
       <div class="gap-item"><span class="gdot" style="background:var(--good)"></span><span><b>Social media manager — no longer a gap.</b> Maged is covering DM response, so this seat isn't being filled.</span></div>
-      <div class="gap-item"><span class="gdot" style="background:var(--good)"></span><span><b>Sales tab (Maged) — now populated.</b> Maher's dashboard /sales tab tracks GHL-DM leads vs. Maged's Direct Sales orders, per Karim's request. Refreshed Oct 18 (last 90 days); see the Sales section above. 2.1% of DM leads buy through DS within 7 days, and median speed to lead is 4.2 h.</span></div>
+      <div class="gap-item"><span class="gdot" style="background:var(--good)"></span><span><b>Sales tab (Maged) — now populated.</b> Maher's dashboard /sales tab tracks GHL-DM leads vs. Maged's Direct Sales orders, per Karim's request. Last refreshed Dec 12; see the Sales section above. In November, 2.0% of DM leads bought through DS within 7 days, and median speed to lead was 22 minutes (57 minutes so far in December, with 47% of leads unanswered). The tab matched GHL at 33 DS orders for November. For December it now shows 18 (Dec 1–11), ahead of GHL's 5 at the Dec 4 pull; GHL can't be re-checked until its connector is reconnected.</span></div>
     </div>
   </section>
 
-  <footer>
-    This is a snapshot, not a live feed: dashboard figures reflect Maher's tool as of Oct 18, ~12:30 PM Riyadh (sources synced ~06:13 Riyadh); Asana figures were pulled live at build time. I'll refresh and republish this each morning as part of the daily review — tell me if you'd like the Asana-sourced sections on an automated daily refresh as well.
-  </footer>
+  <footer>Snapshot of Maher's dashboard as of the Dec 12 refresh, read about 1:30–1:55 PM Riyadh (Overview, Retention, Marketing, Sales, Engagement and Settings tabs; data synced 07:33–07:38 Riyadh on Dec 12, GHL orders re-synced about 1:30 PM). Meta's Dec 3–9 spend has backfilled, so spend-based figures are complete. November figures are final; Dec 1–11 are full days and Dec 12 is partial and left out, except Retention's month-to-date churn, refund and December-cohort figures, which the dashboard counts to Dec 12. The GHL order table in the Sales section is a direct GHL pull from about 8:45 AM Riyadh, Dec 4 (the GHL connector wasn't available on Dec 5–11 and needs reconnecting). The Proper SaaS monthly churn for October and November and the Sales tab's November tiles are as read Dec 2; the Meta vs. TikTok and efficiency month rows are as re-read Dec 11 (November is final); the Sep/Oct month rows, the Jul/Aug efficiency columns, the CRM tier table (Nov 8, the last snapshot with numbers) and the weekly paid/organic bars (last complete week Nov 29–Dec 5) are as read on the dates their notes give. Dec 1–10 daily rows are as read Dec 11; Dec 11 was read on its own on Dec 12. Figures marked ≈ or ~ are derived or projected.</footer>
 
 </div>
 
+<script>
+(function(){
+  var tip=document.getElementById('dtip'); if(!tip) return;
+  document.querySelectorAll('.dchart .hit').forEach(function(r){
+    function show(e){ var p=r.getAttribute('data-tip').split('|'); tip.innerHTML='<b>'+p[0]+'</b><br>'+p.slice(1).join('<br>'); tip.style.display='block'; var x=(e.clientX||0)+12, y=(e.clientY||0)+12; if(x+230>window.innerWidth) x=(e.clientX||0)-232; tip.style.left=x+'px'; tip.style.top=y+'px'; r.setAttribute('fill','rgba(127,127,127,0.10)'); }
+    function hide(){ tip.style.display='none'; r.setAttribute('fill','transparent'); }
+    r.addEventListener('mousemove',show); r.addEventListener('mouseleave',hide);
+    r.addEventListener('touchstart',function(e){ var t=e.touches[0]; show({clientX:t.clientX,clientY:t.clientY}); },{passive:true});
+  });
+  document.addEventListener('touchstart',function(e){ if(!e.target.classList||!e.target.classList.contains('hit')) tip.style.display='none'; },{passive:true});
+})();
+</script>
+<!-- last successful dashboard refresh 2026-12-12 -->
 </body></html>
